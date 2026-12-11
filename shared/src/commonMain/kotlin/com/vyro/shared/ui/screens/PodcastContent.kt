@@ -118,6 +118,7 @@ import com.vyro.shared.ui.components.SongThumbnailPlayingIndicator
 import com.vyro.shared.ui.components.episodeProgressFraction
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.loadingShimmer
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.CursorDropdownMenu
 import com.vyro.shared.ui.menu.contextMenuAnchor
@@ -261,7 +262,8 @@ fun PodcastContent(
                 ) {
                     Text(stringResource(Res.string.unable_to_load_podcast), color = MaterialTheme.colorScheme.error)
                     Spacer(Modifier.height(12.dp))
-                    Button(onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                    Button(
+                        border = playerGlassBorderStroke(), onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
                 }
             }
 
@@ -330,7 +332,8 @@ fun PodcastContent(
                         item(key = "podcast_load_error") {
                             Column(Modifier.padding(16.dp)) {
                                 Text(error, color = MaterialTheme.colorScheme.error)
-                                Button(onClick = onRetry, enabled = !isLoading, shapes = ButtonDefaults.shapes()) {
+                                Button(
+                                    border = playerGlassBorderStroke(), onClick = onRetry, enabled = !isLoading, shapes = ButtonDefaults.shapes()) {
                                     Text(stringResource(Res.string.retry))
                                 }
                             }
@@ -433,7 +436,8 @@ private fun PodcastHeader(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Button(onClick = onPlay, enabled = page.episodes.any { !it.isUnavailable }, shapes = ButtonDefaults.shapes()) {
+            Button(
+                border = playerGlassBorderStroke(), onClick = onPlay, enabled = page.episodes.any { !it.isUnavailable }, shapes = ButtonDefaults.shapes()) {
                 Icon(VyroIcons.Rounded.PlayArrow, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(stringResource(Res.string.play_latest))
@@ -441,6 +445,7 @@ private fun PodcastHeader(
             val saveLabel = stringResource(if (page.saved) Res.string.saved else Res.string.save)
             val loadingLabel = stringResource(Res.string.loading)
             FilledTonalButton(
+                border = playerGlassBorderStroke(),
                 onClick = onToggleSaved,
                 enabled = !isSaving,
                 modifier =

@@ -80,6 +80,7 @@ import com.vyro.shared.ui.components.SectionTitle
 import com.vyro.shared.ui.components.YTGridItem
 import com.vyro.shared.ui.components.YTListItem
 import com.vyro.shared.ui.components.images.ImageLoadingPlaceholder
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberItemPlayback
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -189,7 +190,8 @@ fun BrowseContent(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Text(error, color = MaterialTheme.colorScheme.error)
-                    Button(onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                    Button(
+                        border = playerGlassBorderStroke(), onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
                 }
             }
 
@@ -417,7 +419,8 @@ fun BrowseContent(
                             item(key = "browse_error", span = { GridItemSpan(maxLineSpan) }) {
                                 Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(error, color = MaterialTheme.colorScheme.error)
-                                    Button(onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                                    Button(
+                                        border = playerGlassBorderStroke(), onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
                                 }
                             }
                         }
@@ -445,7 +448,8 @@ private fun LoadMore(
     Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
         when {
             isLoadingMore -> ContainedLoadingIndicator()
-            error != null -> Button(onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+            error != null -> Button(
+                border = playerGlassBorderStroke(), onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
         }
     }
 }

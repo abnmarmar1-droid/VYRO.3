@@ -159,6 +159,7 @@ fun PlaylistOrderControls(
         }
         if (canReorder) {
             FilledTonalButton(
+                border = playerGlassBorderStroke(),
                 onClick = { onReorderModeChange(!reorderMode) },
                 enabled = reorderMode || sort.allowsReordering(),
                 modifier = Modifier.tvFocusHighlight(CircleShape).semantics { selected = reorderMode },

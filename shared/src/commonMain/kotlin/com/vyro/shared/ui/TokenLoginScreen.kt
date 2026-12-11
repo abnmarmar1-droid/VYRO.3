@@ -86,6 +86,7 @@ import com.vyro.shared.settings.Settings
 import com.vyro.shared.state.GlobalInnerTube
 import com.vyro.shared.state.SongLikeState
 import com.vyro.shared.ui.components.ExpressiveSwitch
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.tv.RequestTvFocus
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -467,6 +468,7 @@ fun TokenLoginScreen(
                                 )
                             }
                             Button(
+                                border = playerGlassBorderStroke(),
                                 onClick = {
                                     Settings.shared.tokenLoginWarningDismissed = true
                                     showTokenFocus.requestFocus()
@@ -544,6 +546,7 @@ fun TokenLoginScreen(
                             }
                         }
                         Button(
+                            border = playerGlassBorderStroke(),
                             onClick = {
                                 focusManager.clearFocus()
                                 val parsed = parseToken(tokenText.text.toString())

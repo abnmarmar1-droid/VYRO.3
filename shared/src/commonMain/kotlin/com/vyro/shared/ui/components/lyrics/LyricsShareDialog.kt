@@ -94,6 +94,7 @@ import com.vyro.shared.ui.components.ContainedLoadingIndicator
 import com.vyro.shared.ui.components.Dialog
 import com.vyro.shared.ui.components.ExpressiveFilterChip
 import com.vyro.shared.ui.components.LazyListScrollbar
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.playback.retainPlaybackKeyFocus
 import com.vyro.shared.ui.utils.DragScrollableColumn
 import com.vyro.shared.ui.utils.carouselScroll
@@ -422,6 +423,7 @@ fun LyricsShareDialog(
                         shapes = ButtonDefaults.shapes(),
                     ) { Text(stringResource(Res.string.cancel)) }
                     Button(
+                        border = playerGlassBorderStroke(),
                         enabled = !busy,
                         onClick = {
                             onShareText(shareText)
@@ -430,6 +432,7 @@ fun LyricsShareDialog(
                         shapes = ButtonDefaults.shapes(),
                     ) { Text(stringResource(Res.string.share_as_text)) }
                     Button(
+                        border = playerGlassBorderStroke(),
                         enabled = bitmap != null && !busy,
                         onClick = {
                             busy = true

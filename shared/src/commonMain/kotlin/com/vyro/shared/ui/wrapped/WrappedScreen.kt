@@ -176,6 +176,7 @@ import com.vyro.shared.settings.Settings
 import com.vyro.shared.state.GlobalYouTube
 import com.vyro.shared.state.GlobalYouTubeRepository
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.NavigationBackHandler
 import com.vyro.shared.ui.playback.PlaybackController
@@ -752,7 +753,8 @@ private fun WrappedReport(
                         overflow = TextOverflow.Ellipsis,
                     )
                     WrappedSoundtrackButton(soundtrack, foreground, MaterialTheme.colorScheme.surface)
-                    FilledTonalButton(onClick = { sharing = true }, shapes = ButtonDefaults.shapes()) {
+                    FilledTonalButton(
+                        border = playerGlassBorderStroke(), onClick = { sharing = true }, shapes = ButtonDefaults.shapes()) {
                         Icon(VyroIcons.Outlined.Share, null, Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(Res.string.wrapped_share_summary))
@@ -1884,6 +1886,7 @@ private fun WrappedSummary(
         motionEnabled,
     )
     Button(
+        border = playerGlassBorderStroke(),
         onClick = onShare,
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
         shapes = ButtonDefaults.shapes(),

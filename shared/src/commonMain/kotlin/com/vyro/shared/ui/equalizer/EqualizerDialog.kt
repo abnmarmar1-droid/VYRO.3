@@ -77,6 +77,7 @@ import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.BasicAlertDialog
 import com.vyro.shared.ui.components.PopupContent
 import com.vyro.shared.ui.components.PopupVisibility
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.utils.toPolygonShape
 import org.jetbrains.compose.resources.pluralStringResource
@@ -256,16 +257,19 @@ private fun EqualizerProfileDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    FilledTonalButton(onClick = { onOpenMetroEq(false) }, shapes = ButtonDefaults.shapes()) {
+                    FilledTonalButton(
+                        border = playerGlassBorderStroke(), onClick = { onOpenMetroEq(false) }, shapes = ButtonDefaults.shapes()) {
                         Text(stringResource(Res.string.metroeq))
                     }
                     onOpenSystemEqualizer?.let { open ->
-                        FilledTonalButton(onClick = open, shapes = ButtonDefaults.shapes()) {
+                        FilledTonalButton(
+                            border = playerGlassBorderStroke(), onClick = open, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(Res.string.system_equalizer))
                         }
                     }
                     Box {
-                        Button(onClick = { importing = true }, shapes = ButtonDefaults.shapes()) {
+                        Button(
+                            border = playerGlassBorderStroke(), onClick = { importing = true }, shapes = ButtonDefaults.shapes()) {
                             Text(stringResource(Res.string.import_profile))
                         }
                         DropdownMenu(expanded = importing, onDismissRequest = { importing = false }) {

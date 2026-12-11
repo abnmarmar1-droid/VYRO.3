@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.vyro.shared.generated.resources.*
 import com.vyro.shared.ui.components.BasicAlertDialog
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.playback.retainPlaybackKeyFocus
 import kotlinx.coroutines.cancel
@@ -226,6 +227,7 @@ internal fun SettingsConfirmDialog(
                     Text(stringResource(Res.string.cancel))
                 }
                 Button(
+                    border = playerGlassBorderStroke(),
                     onClick = {
                         onConfirm()
                         onDismiss()

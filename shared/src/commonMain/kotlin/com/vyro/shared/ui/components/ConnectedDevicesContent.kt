@@ -250,7 +250,8 @@ fun ConnectedDevicesContent(
                 }
             }
             if (!deviceState.enabled && onEnableDeviceConnect != null) {
-                Button(onClick = onEnableDeviceConnect, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
+                Button(
+                    border = playerGlassBorderStroke(), onClick = onEnableDeviceConnect, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
                     Text(
                         stringResource(
                             if (permissionRequired) Res.string.device_connect_grant_permission else Res.string.device_connect_enable,

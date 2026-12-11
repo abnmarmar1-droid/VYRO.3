@@ -172,6 +172,7 @@ fun SleepTimerDialog(
                         }
                         if (allowEndOfSong) {
                             FilledTonalButton(
+                                border = playerGlassBorderStroke(),
                                 onClick = {
                                     onStopAfterCurrentSong(fadeOut)
                                     onDismiss()
@@ -285,6 +286,7 @@ fun SleepTimerDialog(
                         Text(stringResource(if (displayedState.isActive) Res.string.close else Res.string.cancel))
                     }
                     Button(
+                        border = playerGlassBorderStroke(),
                         onClick = {
                             if (displayedState.isActive) {
                                 onCancelTimer()

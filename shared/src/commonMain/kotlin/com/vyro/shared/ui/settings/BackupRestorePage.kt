@@ -67,6 +67,7 @@ import com.vyro.shared.generated.resources.restore_failed
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.PopupVisibility
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -158,6 +159,7 @@ fun BackupRestorePage(
             }
         }
         Button(
+            border = playerGlassBorderStroke(),
             onClick = { showBackupWarning = true },
             modifier = Modifier.fillMaxWidth(),
             enabled = status != BackupRestoreStatus.BUSY,
@@ -208,6 +210,7 @@ fun BackupRestorePage(
             )
         }
         Button(
+            border = playerGlassBorderStroke(),
             onClick = { showRestoreWarning = true },
             modifier = Modifier.fillMaxWidth(),
             enabled = status != BackupRestoreStatus.BUSY,
@@ -219,6 +222,7 @@ fun BackupRestorePage(
             Text(stringResource(Res.string.foreign_import_desc), style = MaterialTheme.typography.bodyMedium)
             foreignImportStatus?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             Button(
+                border = playerGlassBorderStroke(),
                 onClick = importForeign,
                 modifier = Modifier.fillMaxWidth(),
                 enabled = status != BackupRestoreStatus.BUSY,
@@ -263,6 +267,7 @@ fun BackupRestorePage(
             },
             confirmButton = {
                 Button(
+                    border = playerGlassBorderStroke(),
                     enabled = warningSeconds == 0,
                     onClick = {
                         showBackupWarning = false

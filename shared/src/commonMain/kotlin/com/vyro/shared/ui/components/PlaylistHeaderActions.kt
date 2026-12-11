@@ -131,6 +131,7 @@ internal fun HeaderPlaybackButtons(
                     }
                     if (tonalShuffle && index == if (playFirst) 1 else 0) {
                         FilledTonalButton(
+                            border = playerGlassBorderStroke(),
                             onClick = callbacks[index],
                             enabled = enabled,
                             interactionSource = interactionSource,
@@ -141,6 +142,7 @@ internal fun HeaderPlaybackButtons(
                         )
                     } else {
                         Button(
+                            border = playerGlassBorderStroke(),
                             onClick = callbacks[index],
                             enabled = enabled,
                             interactionSource = interactionSource,

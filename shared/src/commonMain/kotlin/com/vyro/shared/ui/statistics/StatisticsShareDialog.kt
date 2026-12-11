@@ -45,6 +45,7 @@ import com.vyro.shared.generated.resources.statistics_top_artists
 import com.vyro.shared.generated.resources.statistics_top_tracks
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.screens.StatisticsUiState
 import com.vyro.shared.ui.screens.hasMeasuredPlayTime
 import com.vyro.shared.ui.screens.statisticsArtworkShape
@@ -216,6 +217,7 @@ internal fun StatisticsShareDialog(
         },
         confirmButton = {
             Button(
+                border = playerGlassBorderStroke(),
                 enabled = bitmap != null && !busy,
                 shapes = ButtonDefaults.shapes(),
                 onClick = {

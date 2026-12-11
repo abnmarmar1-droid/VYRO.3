@@ -91,6 +91,7 @@ import com.vyro.shared.ui.components.PlaylistOrderControls
 import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.SongSelectionControls
 import com.vyro.shared.ui.components.SongSwipeActions
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.navigationPopupSource
 import com.vyro.shared.ui.playback.PlaybackController
@@ -169,7 +170,8 @@ internal fun MobileAlbumScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(loadError ?: errorText)
-                Button(onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+                Button(
+                    border = playerGlassBorderStroke(), onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(Res.string.retry))
                 }
             }
@@ -201,7 +203,8 @@ internal fun MobileAlbumScreen(
                 header =
                     if (loader.failed) {
                         {
-                            Button(onClick = loader::load, modifier = Modifier.padding(16.dp), shapes = ButtonDefaults.shapes()) {
+                            Button(
+                                border = playerGlassBorderStroke(), onClick = loader::load, modifier = Modifier.padding(16.dp), shapes = ButtonDefaults.shapes()) {
                                 Text(stringResource(Res.string.retry))
                             }
                         }
@@ -325,7 +328,8 @@ internal fun MobileArtistScreen(
             verticalArrangement = Arrangement.Center,
         ) {
             Text(loadError ?: errorText)
-            Button(onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+            Button(
+                border = playerGlassBorderStroke(), onClick = loader::load, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
                 Text(stringResource(Res.string.retry))
             }
         }
@@ -621,7 +625,8 @@ internal fun MobilePlaylistScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(loadError ?: errorText)
-                Button(onClick = { reloadKey++ }, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+                Button(
+                    border = playerGlassBorderStroke(), onClick = { reloadKey++ }, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
                     Text(stringResource(Res.string.retry))
                 }
             }
@@ -793,6 +798,7 @@ internal fun MobilePlaylistScreen(
                     if (page?.hasMore == true) {
                         if (pageFailed) {
                             Button(
+                                border = playerGlassBorderStroke(),
                                 onClick = {
                                     pageFailed = false
                                     scope.launch {

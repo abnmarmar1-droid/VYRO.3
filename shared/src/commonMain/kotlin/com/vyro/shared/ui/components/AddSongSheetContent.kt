@@ -181,6 +181,7 @@ fun AddSongSheetContent(
                     shadowElevation = 0.dp,
                 )
                 Button(
+                    border = playerGlassBorderStroke(),
                     onClick = { search(query) },
                     shapes = ButtonDefaults.shapes(),
                 ) {

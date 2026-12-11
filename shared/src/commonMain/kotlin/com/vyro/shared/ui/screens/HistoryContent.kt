@@ -115,6 +115,7 @@ import com.vyro.shared.ui.components.LocalVisualWorkActive
 import com.vyro.shared.ui.components.PopupContent
 import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.RefreshIndicator
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.SongSelectionMenuSheet
 import com.vyro.shared.ui.menu.historySelectionMenuModel
@@ -293,7 +294,8 @@ fun HistoryContent(
                         verticalArrangement = Arrangement.Center,
                     ) {
                         Text(error, color = MaterialTheme.colorScheme.error)
-                        Button(onClick = onRefresh, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                        Button(
+                            border = playerGlassBorderStroke(), onClick = onRefresh, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
                     }
                 }
 
@@ -601,6 +603,7 @@ fun EditHistoryDialog(
         },
         confirmButton = {
             Button(
+                border = playerGlassBorderStroke(),
                 onClick = {
                     if (title.text.isBlank()) {
                         showValidationErrors = true
@@ -641,6 +644,7 @@ fun DeleteHistoryDialog(
         },
         confirmButton = {
             Button(
+                border = playerGlassBorderStroke(),
                 onClick = { onDelete(alsoRemote) },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 shapes = ButtonDefaults.shapes(),
@@ -669,6 +673,7 @@ private fun BulkDeleteHistoryDialog(
         },
         confirmButton = {
             Button(
+                border = playerGlassBorderStroke(),
                 onClick = { onDelete(alsoRemote) },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 shapes = ButtonDefaults.shapes(),

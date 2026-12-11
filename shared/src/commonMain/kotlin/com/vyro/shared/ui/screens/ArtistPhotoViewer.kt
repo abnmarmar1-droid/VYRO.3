@@ -125,6 +125,7 @@ import com.vyro.shared.generated.resources.share
 import com.vyro.shared.ui.components.BlurredArtworkBackground
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
 import com.vyro.shared.ui.components.images.ImageLoadingPlaceholder
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.LocalNavSharedTransitionScope
 import com.vyro.shared.ui.navigation.LocalNavVisibilityScope
@@ -710,6 +711,7 @@ private fun PhotoDetailsSheet(
                     shapes = IconButtonDefaults.shapes(),
                 ) { Icon(VyroIcons.Outlined.Share, stringResource(Res.string.share)) }
                 FilledTonalButton(
+                    border = playerGlassBorderStroke(),
                     onClick = onSave,
                     enabled = !saving,
                     colors =

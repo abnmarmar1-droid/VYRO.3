@@ -46,6 +46,7 @@ import com.vyro.shared.generated.resources.*
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.settings.canonicalAppLanguageTag
 import com.vyro.shared.ui.components.lyrics.messageResource
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.menu.ExpressiveSelectionMenu
 import com.vyro.shared.ui.menu.trackPressPosition
 import com.vyro.shared.utils.getSystemLanguage
@@ -140,6 +141,7 @@ internal fun AiTranslationSetup(
                         Text(stringResource(Res.string.ai_setup_account_description))
                         Text(stringResource(Res.string.ai_setup_limits, 20, 50, 10, 1000))
                         Button(
+                            border = playerGlassBorderStroke(),
                             onClick = { tryOpenUrl("https://openrouter.ai/sign-up") { browserFailed = !it } },
                             shapes = ButtonDefaults.shapes(),
                         ) { Text(stringResource(Res.string.ai_setup_create_account)) }
@@ -221,6 +223,7 @@ internal fun AiTranslationSetup(
                 Text(stringResource(if (step > 0) Res.string.back else Res.string.cancel))
             }
             Button(
+                border = playerGlassBorderStroke(),
                 onClick = {
                     if (step < 2) {
                         step++

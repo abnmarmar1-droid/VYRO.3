@@ -101,6 +101,7 @@ import com.vyro.shared.model.SongItem
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.components.focusOutline
 import com.vyro.shared.ui.components.images.AsyncImage
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.singleLineMarquee
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.icons.VyroIconsBrand
@@ -527,6 +528,7 @@ internal fun DiscordPresenceCard(
             }
         buttons.forEach { (slot, button) ->
             Button(
+                border = playerGlassBorderStroke(),
                 onClick = {
                     if (editMode) {
                         onEditField(slot)

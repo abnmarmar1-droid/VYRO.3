@@ -285,6 +285,7 @@ fun CollectionFilterBar(
             }
             if (canReorder) {
                 FilledTonalButton(
+                    border = playerGlassBorderStroke(),
                     onClick = { onReorderModeChange(!reorderMode) },
                     enabled = reorderMode || effectiveSort?.allowsReordering() == true,
                     modifier = Modifier.tvFocusHighlight(CircleShape).semantics { selected = reorderMode },

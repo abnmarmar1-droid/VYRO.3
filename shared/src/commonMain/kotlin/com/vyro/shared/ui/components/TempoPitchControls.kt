@@ -207,7 +207,8 @@ fun TempoPitchControls(
                 shapes = ButtonDefaults.shapes(),
             ) { Text(stringResource(Res.string.reset)) }
             Spacer(Modifier.width(8.dp))
-            Button(onClick = onDone, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.done)) }
+            Button(
+                border = playerGlassBorderStroke(), onClick = onDone, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.done)) }
         }
     }
 }

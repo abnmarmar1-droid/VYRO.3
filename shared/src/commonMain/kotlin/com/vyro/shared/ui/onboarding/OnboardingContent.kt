@@ -89,6 +89,7 @@ import com.vyro.shared.generated.resources.onboarding_step_of
 import com.vyro.shared.generated.resources.pause
 import com.vyro.shared.generated.resources.play
 import com.vyro.shared.ui.components.GroupedListItem
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.vyro.shared.ui.navigation.PredictiveNavigationContent
@@ -380,6 +381,7 @@ private fun OnboardingBottomActions(
             }
         }
         Button(
+            border = playerGlassBorderStroke(),
             onClick = content.onPrimary,
             enabled = !content.isWorking,
             modifier =

@@ -129,6 +129,7 @@ import com.vyro.shared.ui.components.SongSelectionControls
 import com.vyro.shared.ui.components.SongSwipeActions
 import com.vyro.shared.ui.components.TopPlaylistOrderControls
 import com.vyro.shared.ui.components.libraryCover
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberDownloadPlaylistFilter
 import com.vyro.shared.ui.components.rememberScrollingFabState
 import com.vyro.shared.ui.components.topPlaylistOrderControlsText
@@ -712,7 +713,8 @@ internal fun MobileSongCollectionScreen(
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(errorText)
-                Button(onClick = { retryGeneration++ }, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
+                Button(
+                    border = playerGlassBorderStroke(), onClick = { retryGeneration++ }, modifier = Modifier.padding(top = 12.dp), shapes = ButtonDefaults.shapes()) {
                     Text(retryText)
                 }
             }

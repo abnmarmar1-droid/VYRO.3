@@ -147,6 +147,7 @@ import com.vyro.shared.ui.components.LoadingScreen
 import com.vyro.shared.ui.components.RefreshIndicator
 import com.vyro.shared.ui.components.ScrollingFabState
 import com.vyro.shared.ui.components.images.AsyncImage
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberScrollingFabState
 import com.vyro.shared.ui.components.withStaticCorners
 import com.vyro.shared.ui.icons.VyroIcons
@@ -340,6 +341,7 @@ fun StatisticsScreen(
                                     if (showWrapped) {
                                         onOpenWrapped?.let { open ->
                                             FilledTonalButton(
+                                                border = playerGlassBorderStroke(),
                                                 onClick = open,
                                                 shapes = ButtonDefaults.shapes(),
                                                 modifier = Modifier.padding(end = 16.dp),
@@ -413,6 +415,7 @@ fun StatisticsScreen(
                                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             )
                                             Button(
+                                                border = playerGlassBorderStroke(),
                                                 onClick = { onPlayAll(true) },
                                                 enabled = !state.isLoading && state.errorMessage == null && state.tracks.isNotEmpty(),
                                                 modifier =

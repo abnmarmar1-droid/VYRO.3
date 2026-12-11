@@ -184,6 +184,7 @@ import com.vyro.shared.ui.components.carouselArtworkShape
 import com.vyro.shared.ui.components.currentSongSemantics
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.loadingShimmer
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberCurrentSongArtworkRotation
 import com.vyro.shared.ui.components.squareArtworkSlot
 import com.vyro.shared.ui.icons.VyroIcons
@@ -363,7 +364,8 @@ private fun ArtistScreenLayout(
                     ) {
                         Text(stringResource(Res.string.error_occurred), color = MaterialTheme.colorScheme.error)
                         Text(errorMessage?.takeIf(String::isNotBlank) ?: stringResource(Res.string.error_unknown))
-                        Button(onClick = onRefresh, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+                        Button(
+                            border = playerGlassBorderStroke(), onClick = onRefresh, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
                     }
                 }
 
@@ -1240,6 +1242,7 @@ private fun ArtistActionRow(
                                             ButtonGroupDefaults.connectedMiddleButtonShapes()
                                         }
                                     FilledTonalButton(
+                                        border = playerGlassBorderStroke(),
                                         onClick = onClick,
                                         interactionSource = interactionSource,
                                         modifier =
@@ -1269,6 +1272,7 @@ private fun ArtistActionRow(
                                 val interactionSource = remember { MutableInteractionSource() }
                                 val shapes = ButtonGroupDefaults.connectedTrailingButtonShapes()
                                 Button(
+                                    border = playerGlassBorderStroke(),
                                     onClick = onPlayAllClick,
                                     interactionSource = interactionSource,
                                     modifier = Modifier.animateWidth(interactionSource, 12.dp).width(widths.playWidth).height(rowHeight),
@@ -1320,6 +1324,7 @@ private fun ArtistUnblockButton(
     horizontalPadding: Dp,
 ) {
     FilledTonalButton(
+        border = playerGlassBorderStroke(),
         onClick = onClick,
         modifier = Modifier.height(48.dp),
         contentPadding = PaddingValues(horizontal = horizontalPadding),
@@ -1422,7 +1427,8 @@ private fun ArtistSectionContent(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (onPlayItem != null) {
-                            Button(onClick = { onPlayItem(release) }, shapes = ButtonDefaults.shapes()) {
+                            Button(
+                                border = playerGlassBorderStroke(), onClick = { onPlayItem(release) }, shapes = ButtonDefaults.shapes()) {
                                 Icon(VyroIcons.Filled.PlayArrow, null, modifier = Modifier.size(20.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text(stringResource(Res.string.play))

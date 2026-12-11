@@ -257,6 +257,7 @@ import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.Dialog
 import com.vyro.shared.ui.components.PopupVisibility
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.AdaptivePanes
 import com.vyro.shared.ui.navigation.hasRoomForTwoPanes
@@ -839,6 +840,7 @@ fun ListenTogetherLogsScreen(
         ) {
             onShareText?.let { shareText ->
                 Button(
+                    border = playerGlassBorderStroke(),
                     onClick = { shareText(logText) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
                     shapes = ButtonDefaults.shapes(),
@@ -1089,6 +1091,7 @@ private fun ExpressiveButton(
     content: @Composable () -> Unit,
 ) {
     Button(
+        border = playerGlassBorderStroke(),
         onClick = onClick,
         modifier = modifier.heightIn(min = ButtonDefaults.MediumContainerHeight).tvFocusHighlight(CircleShape),
         enabled = enabled,
@@ -2396,6 +2399,7 @@ private fun ListenTogetherTextDialog(
                 ) {
                     TextButton(onClick = onDismiss, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.cancel)) }
                     Button(
+                        border = playerGlassBorderStroke(),
                         onClick = {
                             val submitted = text.text.toString()
                             if (submitted.isBlank()) {

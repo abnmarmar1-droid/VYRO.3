@@ -131,6 +131,7 @@ import com.vyro.shared.ui.components.expressiveEntrance
 import com.vyro.shared.ui.components.lyrics.words.LocalLyricsAnimationVisible
 import com.vyro.shared.ui.components.lyrics.words.LyricsAnimationStyle
 import com.vyro.shared.ui.components.lyrics.words.withLyricsMotion
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.NavigationBackHandler
 import com.vyro.shared.ui.utils.DragScrollableColumn
@@ -1729,6 +1730,7 @@ fun LyricsView(
                     .padding(bottom = 32.dp),
         ) {
             FilledTonalButton(
+                border = playerGlassBorderStroke(),
                 onClick = {
                     pendingSeekLineIndex = null
                     isAutoScrollEnabled = true

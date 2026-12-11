@@ -65,6 +65,7 @@ import com.vyro.shared.generated.resources.search_online_short
 import com.vyro.shared.generated.resources.song_title
 import com.vyro.shared.ui.LocalIsTv
 import com.vyro.shared.ui.components.AlertDialog
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.withStaticCorners
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -135,6 +136,7 @@ fun LyricsSearchDialog(
                 )
             } else {
                 Button(
+                    border = playerGlassBorderStroke(),
                     onClick = submitSearch,
                     enabled = title.text.isNotBlank(),
                     shapes = ButtonDefaults.shapes(),
@@ -253,6 +255,7 @@ private fun LyricsSearchOnlineActions(
                                     ButtonGroupDefaults.connectedTrailingButtonShapes()
                                 }.withStaticCorners()
                             Button(
+                                border = playerGlassBorderStroke(),
                                 onClick = callbacks[index],
                                 enabled = enabled,
                                 interactionSource = interactionSource,

@@ -163,6 +163,7 @@ import com.vyro.shared.ui.components.ExpressiveSwitch
 import com.vyro.shared.ui.components.LocalVisualWorkActive
 import com.vyro.shared.ui.components.PopupContent
 import com.vyro.shared.ui.components.PopupVisibility
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.ExpressiveSelectionMenu
 import com.vyro.shared.ui.menu.trackPressPosition
@@ -1323,7 +1324,8 @@ private fun AutoEqError(onRetry: () -> Unit) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        FilledTonalButton(onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
+        FilledTonalButton(
+            border = playerGlassBorderStroke(), onClick = onRetry, shapes = ButtonDefaults.shapes()) { Text(stringResource(Res.string.retry)) }
     }
 }
 

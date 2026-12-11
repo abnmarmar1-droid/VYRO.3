@@ -58,6 +58,7 @@ import com.vyro.shared.generated.resources.size_used
 import com.vyro.shared.generated.resources.storage_in_total
 import com.vyro.shared.storage.storageUsageFraction
 import com.vyro.shared.ui.components.AlertDialog
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.playback.retainPlaybackKeyFocus
@@ -314,7 +315,8 @@ fun StorageConfirmationDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(message) },
-        confirmButton = { Button(onClick = onConfirm, shapes = ButtonDefaults.shapes()) { Text(confirmLabel) } },
+        confirmButton = { Button(
+            border = playerGlassBorderStroke(), onClick = onConfirm, shapes = ButtonDefaults.shapes()) { Text(confirmLabel) } },
         dismissButton = {
             OutlinedButton(
                 onClick = onDismiss,

@@ -313,6 +313,7 @@ fun PlaylistChooserContent(
             }
         }
         Button(
+            border = playerGlassBorderStroke(),
             onClick = onAdd,
             enabled = !busy && selectedIds.any { it !in completedIds },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),

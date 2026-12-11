@@ -76,6 +76,7 @@ import com.vyro.shared.ui.components.PopupContent
 import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.SongSelectionControls
 import com.vyro.shared.ui.components.libraryCover
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberDownloadPlaylistFilter
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.navigationPopupSource
@@ -580,6 +581,7 @@ fun StoredPlaylistContent(
             text = { Text(stringResource(Res.string.confirm_delete_stored_audio)) },
             confirmButton = {
                 Button(
+                    border = playerGlassBorderStroke(),
                     onClick = {
                         onRemoveSongs?.invoke(removalIds)
                         selection.exit()
@@ -604,6 +606,7 @@ fun StoredPlaylistContent(
             text = { Text(stringResource(Res.string.confirm_clear_collection)) },
             confirmButton = {
                 Button(
+                    border = playerGlassBorderStroke(),
                     onClick = {
                         onClearCollection?.invoke()
                         selection.exit()
