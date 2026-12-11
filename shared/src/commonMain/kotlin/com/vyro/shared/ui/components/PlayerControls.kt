@@ -208,6 +208,7 @@ fun PlayerPrimaryControls(
             onClick = { onSkipPrevious?.invoke() },
             enabled = onSkipPrevious != null,
             shapes = ButtonDefaults.shapes(shape = sideShape),
+            border = playerGlassBorderStroke(),
             interactionSource = prevInteractionSource,
             colors =
                 ButtonDefaults.filledTonalButtonColors(
@@ -220,7 +221,6 @@ fun PlayerPrimaryControls(
                     .height(effectiveSideButtonHeight)
                     .pointerHoverIcon(PointerIcon.Hand)
                     .width(effectiveSideButtonHeight)
-                    .playerGlassBorder(sideShape)
                     .tvFocusHighlight(sideShape, scale = 1f)
                     .playerControlBlend(),
         ) {
@@ -235,6 +235,7 @@ fun PlayerPrimaryControls(
                 onTogglePlay()
             },
             shapes = ButtonDefaults.shapes(shape = playShape),
+            border = playerGlassBorderStroke(),
             interactionSource = playPauseInteractionSource,
             colors =
                 ButtonDefaults.filledTonalButtonColors(
@@ -248,7 +249,6 @@ fun PlayerPrimaryControls(
                     .pointerHoverIcon(PointerIcon.Hand)
                     .widthIn(min = minPlayWidth)
                     .weight(playPauseWeight)
-                    .playerGlassBorder(playShape)
                     .tvFocusHighlight(playShape, scale = 1f, color = centerButtonContentColor)
                     .then(
                         if (playPauseFocusRequester != null) {
@@ -341,6 +341,7 @@ fun PlayerPrimaryControls(
             onClick = { onSkipNext?.invoke() },
             enabled = onSkipNext != null,
             shapes = ButtonDefaults.shapes(shape = sideShape),
+            border = playerGlassBorderStroke(),
             interactionSource = nextInteractionSource,
             colors =
                 ButtonDefaults.filledTonalButtonColors(
@@ -353,7 +354,6 @@ fun PlayerPrimaryControls(
                     .height(effectiveSideButtonHeight)
                     .pointerHoverIcon(PointerIcon.Hand)
                     .width(effectiveSideButtonHeight)
-                    .playerGlassBorder(sideShape)
                     .tvFocusHighlight(sideShape, scale = 1f)
                     .playerControlBlend(),
         ) {

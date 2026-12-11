@@ -2,6 +2,7 @@
 
 package com.vyro.shared.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
@@ -45,16 +46,14 @@ internal fun playerGroupButtonShapes(
 /** Width of an icon-only button in a player group of the given height: equal to the height, so the button is a circle. */
 internal fun playerGroupButtonWidth(height: Dp): Dp = height
 
-/** Thin light rim that gives the translucent player controls their glass edge. */
-internal fun Modifier.playerGlassBorder(shape: Shape): Modifier =
-    border(
-        width = 1.dp,
-        brush =
-            Brush.verticalGradient(
-                listOf(Color.White.copy(alpha = 0.40f), Color.White.copy(alpha = 0.05f)),
-            ),
-        shape = shape,
-    )
+private val GlassRimBrush =
+    Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.40f), Color.White.copy(alpha = 0.05f)))
+
+/** Thin light rim that gives the translucent player controls their glass edge (for plain surfaces and icon buttons). */
+internal fun Modifier.playerGlassBorder(shape: Shape): Modifier = border(width = 1.dp, brush = GlassRimBrush, shape = shape)
+
+/** The same rim as a [BorderStroke], for buttons that draw it inside their own container so it always matches the fill. */
+internal fun playerGlassBorderStroke(): BorderStroke = BorderStroke(1.dp, GlassRimBrush)
 
 /**
  * One button of the player's connected button groups (queue, lyrics, like, more and so on). Android and desktop both
@@ -77,7 +76,7 @@ fun PlayerGroupToggleButton(
         checked = checked,
         onCheckedChange = onCheckedChange,
         // A fixed height: the button's 40dp minimum would overflow a shorter group and be clipped by the blend layer.
-        modifier = modifier.height(height).playerGlassBorder(CircleShape),
+        modifier = modifier.height(height),
         enabled = enabled,
         shapes = playerGroupButtonShapes(leading, trailing),
         colors =
@@ -87,6 +86,7 @@ fun PlayerGroupToggleButton(
                 checkedContainerColor = MaterialTheme.colorScheme.secondary,
                 checkedContentColor = MaterialTheme.colorScheme.onSecondary,
             ),
+        border = playerGlassBorderStroke(),
         contentPadding = contentPadding,
         interactionSource = interactionSource,
         content = content,

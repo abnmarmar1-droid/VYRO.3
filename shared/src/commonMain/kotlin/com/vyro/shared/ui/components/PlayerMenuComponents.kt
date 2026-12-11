@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -56,16 +57,10 @@ fun PlayerMenuActionGroup(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        actions.forEachIndexed { index, action ->
-            val shape =
-                when {
-                    actions.size == 1 -> RoundedCornerShape(28.dp)
-                    index == 0 -> RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 6.dp, bottomEnd = 6.dp)
-                    index == actions.lastIndex -> RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 28.dp, bottomEnd = 28.dp)
-                    else -> RoundedCornerShape(6.dp)
-                }
+        actions.forEachIndexed { _, action ->
+            val shape = RoundedCornerShape(28.dp)
             Card(
                 onClick = action.onClick,
                 enabled = action.enabled,
@@ -79,8 +74,9 @@ fun PlayerMenuActionGroup(
                 shape = shape,
                 colors =
                     CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        containerColor = Color.White.copy(alpha = 0.08f),
                     ),
+                border = playerGlassBorderStroke(),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             ) {
                 Row(
@@ -126,20 +122,15 @@ fun PlayerMenuPrimaryActions(
 
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        actions.forEachIndexed { index, action ->
-            val shape =
-                when {
-                    actions.size == 1 -> RoundedCornerShape(28.dp)
-                    index == 0 -> RoundedCornerShape(topStart = 28.dp, bottomStart = 28.dp, topEnd = 6.dp, bottomEnd = 6.dp)
-                    index == actions.lastIndex -> RoundedCornerShape(topStart = 6.dp, bottomStart = 6.dp, topEnd = 28.dp, bottomEnd = 28.dp)
-                    else -> RoundedCornerShape(6.dp)
-                }
+        actions.forEachIndexed { _, action ->
+            val shape = RoundedCornerShape(28.dp)
             Surface(
                 shape = shape,
-                color = MaterialTheme.colorScheme.secondaryContainer,
+                color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.35f),
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                border = playerGlassBorderStroke(),
                 modifier =
                     Modifier
                         .weight(1f)

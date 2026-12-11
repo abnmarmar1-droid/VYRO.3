@@ -257,7 +257,7 @@ internal fun TabletPlayerContent(
     ) {
         val compactHeight = maxHeight < 720.dp
         val compactWidth = maxWidth < 600.dp
-        val primaryControlSize = if (compactHeight) 64.dp else 104.dp
+        val primaryControlSize = if (compactHeight) 52.dp else 72.dp
         val horizontalPadding =
             if (compactWidth) {
                 8.dp
@@ -945,7 +945,7 @@ internal fun LandscapePlayerContent(
     ) {
         val compactHeight = maxHeight < 520.dp
         val centerControls = !isTv
-        val primaryControlSize = if (compactHeight) 64.dp else 104.dp
+        val primaryControlSize = if (compactHeight) 52.dp else 72.dp
         val horizontalPadding = if (compactHeight) 16.dp else LandscapePlayerHorizontalPadding
         val verticalPadding = if (compactHeight) 8.dp else LandscapePlayerVerticalPadding
         val topButtonSize = if (compactHeight) 36.dp else 40.dp

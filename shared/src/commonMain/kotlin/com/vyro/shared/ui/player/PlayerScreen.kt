@@ -240,6 +240,9 @@ import com.vyro.shared.ui.components.lyrics.LyricsOffsetEditor
 import com.vyro.shared.ui.components.nextArtworkUrl
 import com.vyro.shared.ui.components.playbackMarquee
 import com.vyro.shared.ui.components.playerControlBlend
+import com.vyro.shared.ui.components.playerGlassBorder
+import com.vyro.shared.ui.components.playerGlassBorderStroke
+import com.vyro.shared.ui.components.playerGroupButtonShapes
 import com.vyro.shared.ui.components.playerInactiveControlContainerColor
 import com.vyro.shared.ui.components.previousArtworkUrl
 import com.vyro.shared.ui.components.rememberBottomSheetState
@@ -1872,7 +1875,7 @@ fun PlayerScreen(
                                                             },
                                                             horizontalArrangement =
                                                                 Arrangement.spacedBy(
-                                                                    ButtonGroupDefaults.ConnectedSpaceBetween,
+                                                                    8.dp,
                                                                 ),
                                                             modifier = Modifier.height(40.dp),
                                                         ) {
@@ -1888,7 +1891,8 @@ fun PlayerScreen(
                                                                             hapticManager.perform(HapticEvent.PRESS)
                                                                             playerConnection?.setVideoMode(false)
                                                                         },
-                                                                        shapes = staticConnectedLeadingButtonShapes(),
+                                                                        shapes = playerGroupButtonShapes(true, true),
+                                                                        border = playerGlassBorderStroke(),
                                                                         contentPadding = PaddingValues(0.dp),
                                                                         colors =
                                                                             ToggleButtonDefaults.colors(
@@ -1905,7 +1909,7 @@ fun PlayerScreen(
                                                                         modifier =
                                                                             Modifier
                                                                                 .size(
-                                                                                    width = 46.dp,
+                                                                                    width = 40.dp,
                                                                                     height = 40.dp,
                                                                                 ).animateWidth(interactionSource, 12.dp)
                                                                                 .playerControlBlend(),
@@ -1970,7 +1974,8 @@ fun PlayerScreen(
                                                                             hapticManager.perform(HapticEvent.PRESS)
                                                                             playerConnection?.setVideoMode(true)
                                                                         },
-                                                                        shapes = staticConnectedTrailingButtonShapes(),
+                                                                        shapes = playerGroupButtonShapes(true, true),
+                                                                        border = playerGlassBorderStroke(),
                                                                         contentPadding = PaddingValues(0.dp),
                                                                         colors =
                                                                             ToggleButtonDefaults.colors(
@@ -1987,7 +1992,7 @@ fun PlayerScreen(
                                                                         modifier =
                                                                             Modifier
                                                                                 .size(
-                                                                                    width = 46.dp,
+                                                                                    width = 40.dp,
                                                                                     height = 40.dp,
                                                                                 ).animateWidth(interactionSource, 12.dp)
                                                                                 .playerControlBlend(),
@@ -2087,6 +2092,7 @@ fun PlayerScreen(
                                                             Modifier
                                                                 .align(Alignment.CenterStart)
                                                                 .size(36.dp)
+                                                                .playerGlassBorder(CircleShape)
                                                                 .playerControlBlend(),
                                                     ) {
                                                         Icon(
@@ -2125,7 +2131,7 @@ fun PlayerScreen(
                                                                                 MaterialTheme.colorScheme.onSecondaryContainer
                                                                             },
                                                                     ),
-                                                                modifier = Modifier.size(36.dp).playerControlBlend(),
+                                                                modifier = Modifier.size(36.dp).playerGlassBorder(CircleShape).playerControlBlend(),
                                                             ) {
                                                                 Icon(
                                                                     imageVector =
