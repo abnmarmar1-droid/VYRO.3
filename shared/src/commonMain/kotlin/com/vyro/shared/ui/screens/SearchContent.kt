@@ -141,6 +141,7 @@ import com.vyro.shared.ui.components.VideoShelf
 import com.vyro.shared.ui.components.YTListItem
 import com.vyro.shared.ui.components.focusOutline
 import com.vyro.shared.ui.components.images.AsyncImage
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.squareArtworkSlot
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.icons.SongStatusIcons
@@ -797,6 +798,7 @@ private fun SearchSuggestionRow(
     val isFocused by interactionSource.collectIsFocusedAsState()
 
     Surface(
+        border = playerGlassBorderStroke(),
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
@@ -878,6 +880,7 @@ private fun SearchRecommendationRow(
         }
 
     Surface(
+        border = playerGlassBorderStroke(),
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),

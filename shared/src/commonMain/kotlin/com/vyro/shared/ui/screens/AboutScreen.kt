@@ -75,6 +75,7 @@ import com.vyro.shared.generated.resources.devtools_enabled
 import com.vyro.shared.generated.resources.stands_with_palestine
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.components.CollapsingTopAppBar
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.utils.verticalScrollWithDrag
 import com.vyro.shared.utils.getAppArchitecture
@@ -214,6 +215,7 @@ private fun AppHeaderCard(
     onLogoClick: () -> Unit,
 ) {
     Card(
+        border = playerGlassBorderStroke(),
         shape = RoundedCornerShape(28.dp),
         colors = CardDefaults.cardColors(containerColor = colorScheme.surfaceContainer),
         modifier = Modifier.fillMaxWidth(),

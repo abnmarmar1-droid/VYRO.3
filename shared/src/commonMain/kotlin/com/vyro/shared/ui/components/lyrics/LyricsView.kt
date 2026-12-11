@@ -1679,6 +1679,7 @@ fun LyricsView(
 
         if (isSelectionMode) {
             Surface(
+                border = playerGlassBorderStroke(),
                 modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp),
                 shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,

@@ -20,6 +20,7 @@ import com.vyro.shared.generated.resources.Res
 import com.vyro.shared.generated.resources.devtools_switch_description
 import com.vyro.shared.generated.resources.devtools_title
 import com.vyro.shared.ui.components.ExpressiveSwitch
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
 import org.jetbrains.compose.resources.stringResource
 
@@ -32,6 +33,7 @@ fun DevtoolsEnabledSwitch(
 ) {
     val haptics = rememberVyroHaptics()
     Surface(
+        border = playerGlassBorderStroke(),
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,

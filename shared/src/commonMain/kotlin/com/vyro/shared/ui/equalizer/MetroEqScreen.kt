@@ -309,6 +309,7 @@ private fun ProfilesPage(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
@@ -413,6 +414,7 @@ private fun ProfilesPage(
         EqualizerGraph(activeProfile, meter.sampleRate, meter.levels)
         PreampControl(meter.gainReductionDb)
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = RoundedCornerShape(20.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1076,6 +1078,7 @@ private fun PreampControl(reduction: Float) {
     val preampSliderState = rememberSliderState(value = preamp, trackRange = preampRange, steps = preampSteps)
     preampSliderState.value = preamp
     Surface(
+        border = playerGlassBorderStroke(),
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,

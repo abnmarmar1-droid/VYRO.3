@@ -54,6 +54,7 @@ private fun AccountPickerItem(
     onClick: () -> Unit,
 ) {
     Card(
+        border = playerGlassBorderStroke(),
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
         colors =

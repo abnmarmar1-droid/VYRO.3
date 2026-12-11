@@ -184,6 +184,7 @@ private fun StorageTile(
             bottomEnd = if (isLast) 24.dp else 4.dp,
         )
     Surface(
+        border = playerGlassBorderStroke(),
         modifier =
             Modifier.fillMaxWidth().clip(shape).then(
                 when {

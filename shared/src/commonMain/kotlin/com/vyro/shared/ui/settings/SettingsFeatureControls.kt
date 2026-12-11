@@ -86,6 +86,7 @@ import com.vyro.shared.settings.ThemeMode
 import com.vyro.shared.ui.components.ExpressiveSwitch
 import com.vyro.shared.ui.components.ReorderMenu
 import com.vyro.shared.ui.components.focusOutline
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.singleLineMarquee
 import com.vyro.shared.ui.components.sliders.PlaybackProgressSlider
 import com.vyro.shared.ui.haptics.HapticEvent
@@ -507,6 +508,7 @@ internal fun ThemeSeedColorSetting(
                 val isSelected = color.toHexRgb() == selectedColor.toHexRgb()
                 val scheme = remember(color, isDark, paletteStyle) { themeColorScheme(color, isDark, paletteStyle) }
                 Surface(
+                    border = playerGlassBorderStroke(),
                     modifier =
                         Modifier
                             .size(48.dp)

@@ -95,6 +95,7 @@ fun CollectionInfoCard(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
+        border = playerGlassBorderStroke(),
         modifier = modifier.fillMaxWidth(),
         shape = collectionInfoCardShape(),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,

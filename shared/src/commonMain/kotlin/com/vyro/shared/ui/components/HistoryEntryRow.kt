@@ -105,6 +105,7 @@ fun HistoryEntryRow(
         }
 
     Surface(
+        border = playerGlassBorderStroke(),
         modifier =
             modifier
                 .fillMaxWidth()

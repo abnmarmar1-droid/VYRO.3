@@ -649,6 +649,7 @@ fun ListenTogetherServerScreen(
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 servers.forEach { server ->
                     Surface(
+                        border = playerGlassBorderStroke(),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                         shape = GroupShape,
                         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -860,6 +861,7 @@ fun ListenTogetherLogsScreen(
             }
         }
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.fillMaxWidth().heightIn(max = 560.dp),
             shape = GroupShape,
             color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1187,6 +1189,7 @@ private fun UsernameRow(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
             color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1958,6 +1961,7 @@ private fun ConnectedUsersCard(
 ) {
     val scrollState = rememberScrollState()
     Surface(
+        border = playerGlassBorderStroke(),
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
@@ -2181,6 +2185,7 @@ private fun PendingActionRow(
         horizontalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.weight(1f).fillMaxHeight(),
             shape =
                 RoundedCornerShape(
@@ -2368,6 +2373,7 @@ private fun ListenTogetherTextDialog(
     }
     Dialog(onDismissRequest = onDismiss) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,

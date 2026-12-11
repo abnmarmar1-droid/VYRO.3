@@ -61,6 +61,7 @@ internal fun SettingsDialogSurface(
 ) {
     BasicAlertDialog(onDismissRequest = onDismiss) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.widthIn(min = 280.dp, max = 560.dp),
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,

@@ -97,7 +97,7 @@ fun VyroTheme(
             if (darkTheme && pureBlack) {
                 baseColorScheme.pureBlack()
             } else {
-                baseColorScheme
+                baseColorScheme.glass()
             }
         }
 

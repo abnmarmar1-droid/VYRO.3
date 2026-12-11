@@ -559,6 +559,7 @@ private fun EpisodeRow(
         }
     val shape = segmentedGroupShape(isFirst, isLast, isPressed)
     Card(
+        border = playerGlassBorderStroke(),
         modifier =
             Modifier
                 .fillMaxWidth()

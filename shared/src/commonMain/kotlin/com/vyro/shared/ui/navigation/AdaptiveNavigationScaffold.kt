@@ -97,6 +97,7 @@ import com.vyro.shared.constants.WideNavigationRailExpandedWidth
 import com.vyro.shared.generated.resources.Res
 import com.vyro.shared.generated.resources.drag_to_reorder_x
 import com.vyro.shared.generated.resources.expand_sidebar
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.haptics.HapticEvent
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
 import com.vyro.shared.ui.icons.VyroIcons
@@ -479,6 +480,7 @@ private fun <T> DesktopWideNavigationRail(
 
     Row {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier =
                 Modifier
                     .width(animatedWidth)

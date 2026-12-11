@@ -54,6 +54,7 @@ import com.vyro.shared.api.lyrics.AiProviderPreset
 import com.vyro.shared.api.lyrics.AiProviderPresets
 import com.vyro.shared.generated.resources.*
 import com.vyro.shared.ui.components.BasicAlertDialog
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.ExpressiveSelectionMenu
 import com.vyro.shared.ui.menu.trackPressPosition
@@ -106,6 +107,7 @@ private fun AiDialog(
 ) {
     BasicAlertDialog(onDismissRequest = onDismiss) {
         Surface(
+            border = playerGlassBorderStroke(),
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp),

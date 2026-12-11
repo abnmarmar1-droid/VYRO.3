@@ -721,6 +721,7 @@ private fun ArtistLoadingSections(
                 )
                 Spacer(Modifier.height(10.dp))
                 Surface(
+                    border = playerGlassBorderStroke(),
                     modifier = Modifier.fillMaxWidth().padding(horizontal = horizontalPadding),
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surfaceContainer,
@@ -1382,6 +1383,7 @@ private fun ArtistSectionContent(
                 onAlbumArtworkClick?.invoke(release, token) ?: onItemClick(release)
             }
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = if (isWide) Modifier.padding(horizontal = 24.dp).fillMaxWidth() else artistCardModifier(false),
             shape = MaterialTheme.shapes.large,
             color = MaterialTheme.colorScheme.surfaceContainer,

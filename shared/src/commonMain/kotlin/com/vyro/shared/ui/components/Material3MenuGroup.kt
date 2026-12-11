@@ -62,6 +62,7 @@ internal fun Material3MenuGroupItem(
         }
 
     Card(
+        border = playerGlassBorderStroke(),
         modifier =
             Modifier
                 .fillMaxWidth()

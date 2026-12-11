@@ -258,6 +258,7 @@ fun LyricsShareDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = !busy, dismissOnClickOutside = !busy),
     ) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier =
                 Modifier
                     .padding(horizontal = 24.dp, vertical = 16.dp)

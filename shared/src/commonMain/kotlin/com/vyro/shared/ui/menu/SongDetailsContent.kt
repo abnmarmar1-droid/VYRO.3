@@ -98,6 +98,7 @@ import com.vyro.shared.ui.components.Scrollbar
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.loadingShimmer
 import com.vyro.shared.ui.components.playbackMarquee
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.screens.statisticsDuration
 import com.vyro.shared.ui.statistics.StatisticsFormatter
@@ -400,6 +401,7 @@ private fun SongDetailsSection(
     last: Boolean,
 ) {
     Card(
+        border = playerGlassBorderStroke(),
         modifier = Modifier.fillMaxWidth(),
         shape = segmentedGroupShape(first, last, pressed = false),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),

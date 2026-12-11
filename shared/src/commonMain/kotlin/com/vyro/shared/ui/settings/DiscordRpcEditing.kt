@@ -405,6 +405,7 @@ internal fun DiscordPresenceCard(
             Spacer(Modifier.width(8.dp))
             val editInteraction = remember { MutableInteractionSource() }
             Surface(
+                border = playerGlassBorderStroke(),
                 onClick = { onToggleEditMode(!editMode) },
                 enabled = enabled,
                 interactionSource = editInteraction,
@@ -882,6 +883,7 @@ private fun DiscordTemplateChips(
         tokens.forEach { token ->
             val insertInteraction = remember { MutableInteractionSource() }
             Surface(
+                border = playerGlassBorderStroke(),
                 onClick = { onInsert(token) },
                 interactionSource = insertInteraction,
                 shape = CircleShape,

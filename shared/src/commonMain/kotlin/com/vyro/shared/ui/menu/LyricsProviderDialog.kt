@@ -74,6 +74,7 @@ import com.vyro.shared.repository.LyricsProviderSearch
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.GroupedListItem
 import com.vyro.shared.ui.components.loadingShimmer
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.tv.tvFocusHighlight
 import com.vyro.shared.ui.utils.verticalScrollWithDrag
@@ -224,6 +225,7 @@ private fun LyricsResultCard(
                 ExpandButton(expanded) { expanded = !expanded }
             }
             Surface(
+                border = playerGlassBorderStroke(),
                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
                 shape = MaterialTheme.shapes.small,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),

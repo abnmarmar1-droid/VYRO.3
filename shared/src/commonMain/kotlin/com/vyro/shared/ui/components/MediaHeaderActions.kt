@@ -271,6 +271,7 @@ fun CompactSearchBar(
     }
 
     Surface(
+        border = playerGlassBorderStroke(),
         modifier = modifier.height(46.dp),
         shape = RoundedCornerShape(100.dp),
         color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85f),

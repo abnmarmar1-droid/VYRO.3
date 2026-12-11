@@ -618,6 +618,7 @@ private fun PhotoDetailsSheet(
     val scrollState = remember(photo.url) { ScrollState(0) }
 
     Surface(
+        border = playerGlassBorderStroke(),
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
         modifier = Modifier.fillMaxWidth(),

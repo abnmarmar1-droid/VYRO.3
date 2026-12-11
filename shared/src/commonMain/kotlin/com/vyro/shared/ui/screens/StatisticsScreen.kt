@@ -670,6 +670,7 @@ private fun StatisticsCard(
                     },
         )
         Card(
+            border = playerGlassBorderStroke(),
             shape = ComponentShapes.CardShape,
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         ) {
@@ -722,6 +723,7 @@ private fun SummaryCard(
     modifier: Modifier,
 ) {
     Card(
+        border = playerGlassBorderStroke(),
         modifier = modifier,
         shape = MaterialTheme.shapes.extraSmall,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),

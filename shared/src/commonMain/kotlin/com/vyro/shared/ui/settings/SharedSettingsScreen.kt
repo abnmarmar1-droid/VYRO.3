@@ -111,6 +111,7 @@ import com.vyro.shared.ui.components.ExpressiveSwitch
 import com.vyro.shared.ui.components.RefreshIndicator
 import com.vyro.shared.ui.components.SwipeBackLayout
 import com.vyro.shared.ui.components.focusOutline
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.singleLineMarquee
 import com.vyro.shared.ui.equalizer.MetroEqScreen
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
@@ -292,6 +293,7 @@ internal fun SharedSettingsRegistryScreen(
                             }
                         }
                         Surface(
+                            border = playerGlassBorderStroke(),
                             modifier = Modifier.fillMaxWidth().weight(1f),
                             shape = RoundedCornerShape(28.dp),
                             color = MaterialTheme.colorScheme.surfaceContainerLow,

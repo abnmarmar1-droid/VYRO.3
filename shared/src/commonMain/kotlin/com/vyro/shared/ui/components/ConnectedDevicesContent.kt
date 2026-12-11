@@ -332,6 +332,7 @@ private fun ConnectedDeviceRow(
     enabled: Boolean = true,
 ) {
     Surface(
+        border = playerGlassBorderStroke(),
         onClick = onClick,
         enabled = enabled,
         color = MaterialTheme.colorScheme.surfaceContainerLowest,

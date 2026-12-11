@@ -77,6 +77,7 @@ import com.vyro.shared.generated.resources.*
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.LocalIsTv
 import com.vyro.shared.ui.components.focusOutline
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.utils.DragScrollableColumn
 import com.vyro.shared.ui.utils.desktopArrowScroll
@@ -110,6 +111,7 @@ internal fun SettingsSearchField(
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused by interactionSource.collectIsFocusedAsState()
     Surface(
+        border = playerGlassBorderStroke(),
         modifier =
             modifier
                 .fillMaxWidth()
@@ -246,6 +248,7 @@ internal fun SearchResultRow(
     val title = result.item?.title ?: result.page.title
     val supportingText = result.context ?: if (result.item != null) result.page.title else result.page.subtitle
     Surface(
+        border = playerGlassBorderStroke(),
         onClick = { onResultSelected(result.page.id, result.item?.id) },
         modifier = Modifier.fillMaxWidth(),
         shape = connectedShape(first, last, outer = 20.dp, inner = 5.dp),

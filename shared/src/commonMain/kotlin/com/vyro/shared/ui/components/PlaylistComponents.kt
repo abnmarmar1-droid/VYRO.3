@@ -121,7 +121,8 @@ private fun PlaylistHeaderArtwork(
         }
 
         playlist?.thumbnail.isNullOrBlank() && fallbackIcon != null -> {
-            Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
+            Surface(
+                border = playerGlassBorderStroke(), modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(fallbackIcon, null, Modifier.fillMaxWidth(0.4f).aspectRatio(1f), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

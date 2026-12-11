@@ -183,6 +183,7 @@ fun SleepTimerDialog(
                         }
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             Surface(
+                                border = playerGlassBorderStroke(),
                                 shape = segmentedGroupShape(true, !expanded, false),
                                 color = MaterialTheme.colorScheme.surfaceContainerLowest,
                             ) {
@@ -239,6 +240,7 @@ fun SleepTimerDialog(
                             }
                         }
                         Surface(
+                            border = playerGlassBorderStroke(),
                             onClick = {
                                 durationMs?.let {
                                     Settings.shared.sleepTimerDefaults =
@@ -385,6 +387,7 @@ private fun TimerCheckboxRow(
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     Surface(
+        border = playerGlassBorderStroke(),
         shape = segmentedGroupShape(false, last, pressed),
         color = MaterialTheme.colorScheme.surfaceContainerLowest,
     ) {

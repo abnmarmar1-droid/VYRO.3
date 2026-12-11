@@ -164,6 +164,7 @@ import com.vyro.shared.ui.components.animateCurrentSongColors
 import com.vyro.shared.ui.components.animatedCurrentSongArtworkShape
 import com.vyro.shared.ui.components.currentSongSemantics
 import com.vyro.shared.ui.components.images.AsyncImage
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberArtworkShapeRotation
 import com.vyro.shared.ui.components.squareArtworkSlot
 import com.vyro.shared.ui.haptics.HapticEvent
@@ -972,6 +973,7 @@ private fun QueueBottomToolbar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
+            border = playerGlassBorderStroke(),
             modifier = Modifier.width(176.dp).height(72.dp),
             shape = RoundedCornerShape(36.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.85f),
@@ -1112,6 +1114,7 @@ private fun PlaylistHeader(
     modifier: Modifier = Modifier,
 ) {
     Surface(
+        border = playerGlassBorderStroke(),
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = shape,
         modifier =
