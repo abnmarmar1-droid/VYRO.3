@@ -1238,7 +1238,7 @@ fun PlayerScreen(
             val compactPortraitHeight = !useLandscapeLayout && maxHeight < 560.dp
             // Short split-screen windows shrink the centred artwork to a sliver; show it beside the title as lyrics do.
             val artworkBesideTitle = !useLandscapeLayout && !isTv && !usesFullscreenThumbnail && maxHeight < ArtworkBesideTitleMaxHeight
-            val primaryControlSize = if (compactPortraitHeight) 64.dp else 72.dp
+            val primaryControlSize = if (compactPortraitHeight) PlayerControlSizeCompact else PlayerControlSize
             val showFullscreenThumbnailBackground = usesFullscreenThumbnail
             val navigationBarBottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
             val statusBarTopPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -2311,6 +2311,7 @@ fun PlayerScreen(
                                                                     Modifier.fillMaxSize()
                                                                 } else {
                                                                     Modifier
+                                                                        .fillMaxWidth(PlayerArtworkWidthFraction)
                                                                         .aspectRatio(1f)
                                                                         .clip(albumArtShape)
                                                                 },
@@ -2356,8 +2357,12 @@ fun PlayerScreen(
                                                                             animatedVisibilityScope = this@AnimatedContent,
                                                                             boundsTransform = albumArtBoundsTransform,
                                                                             clipInOverlayDuringTransition = OverlayClip(albumArtShape),
-                                                                        ).aspectRatio(1f)
-                                                                        .clip(albumArtShape),
+                                                                        ).fillMaxWidth(PlayerArtworkWidthFraction)
+                                                                        .aspectRatio(1f)
+                                                                        .playingGlowRing(
+                                                                            playing = isPlaying && LocalPlayerContentActive.current,
+                                                                            color = MaterialTheme.colorScheme.primary,
+                                                                        ).clip(albumArtShape),
                                                             ) {
                                                                 CrossfadeArtwork(
                                                                     animate = LocalPlayerContentActive.current,
@@ -3158,3 +3163,10 @@ private fun FullscreenBackgroundBounds(
 
 private val MinPortraitPlayerHeight = 420.dp
 private val ArtworkBesideTitleMaxHeight = 600.dp
+
+/** Play / previous / next button height on the phone player (was 72dp / 64dp). Change here to resize. */
+private val PlayerControlSize = 40.dp
+private val PlayerControlSizeCompact = 36.dp
+
+/** Artwork width as a fraction of the available width (1f = full width, was 1f). */
+private const val PlayerArtworkWidthFraction = 0.78f
