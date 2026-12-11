@@ -2,6 +2,7 @@
 
 package com.vyro.shared.ui.components
 
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -15,6 +16,9 @@ import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButtonShapes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.vyro.shared.ui.player.asStaticShape
@@ -26,21 +30,31 @@ internal fun ToggleButtonShapes.withStaticCorners(): ToggleButtonShapes =
         checkedShape = checkedShape.asStaticShape(),
     )
 
-/** Connected-group corners that keep their shape when pressed or checked; a lone button is fully round. */
+/** Every player group button is a separate, fully round (circular) button that keeps its shape when pressed or checked. */
 @Composable
+@Suppress("UNUSED_PARAMETER")
 internal fun playerGroupButtonShapes(
     leading: Boolean,
     trailing: Boolean,
 ): ToggleButtonShapes =
-    when {
-        leading && trailing -> ButtonGroupDefaults.connectedLeadingButtonShapes(shape = CircleShape)
-        leading -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-        trailing -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-    }.let { it.copy(pressedShape = it.shape, checkedShape = it.shape) }.withStaticCorners()
+    ButtonGroupDefaults
+        .connectedLeadingButtonShapes(shape = CircleShape)
+        .let { it.copy(pressedShape = CircleShape, checkedShape = CircleShape) }
+        .withStaticCorners()
 
-/** Width of an icon-only button in a player group of the given height. */
-internal fun playerGroupButtonWidth(height: Dp): Dp = height + 8.dp
+/** Width of an icon-only button in a player group of the given height: equal to the height, so the button is a circle. */
+internal fun playerGroupButtonWidth(height: Dp): Dp = height
+
+/** Thin light rim that gives the translucent player controls their glass edge. */
+internal fun Modifier.playerGlassBorder(shape: Shape): Modifier =
+    border(
+        width = 1.dp,
+        brush =
+            Brush.verticalGradient(
+                listOf(Color.White.copy(alpha = 0.40f), Color.White.copy(alpha = 0.05f)),
+            ),
+        shape = shape,
+    )
 
 /**
  * One button of the player's connected button groups (queue, lyrics, like, more and so on). Android and desktop both
@@ -63,7 +77,7 @@ fun PlayerGroupToggleButton(
         checked = checked,
         onCheckedChange = onCheckedChange,
         // A fixed height: the button's 40dp minimum would overflow a shorter group and be clipped by the blend layer.
-        modifier = modifier.height(height),
+        modifier = modifier.height(height).playerGlassBorder(CircleShape),
         enabled = enabled,
         shapes = playerGroupButtonShapes(leading, trailing),
         colors =

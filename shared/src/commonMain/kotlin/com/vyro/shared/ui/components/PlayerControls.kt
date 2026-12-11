@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.ButtonDefaults
@@ -112,7 +113,12 @@ data class PlayerControlAction(
 @Composable
 internal fun playerInactiveControlContainerColor(): Color {
     val darkTheme = Settings.shared.getCurrentThemeIsDark()
-    return MaterialTheme.colorScheme.secondaryContainer.copy(alpha = if (darkTheme) 0.5f else 1f)
+    // Frosted-glass fill: a translucent light tint in dark themes, a softened tonal container in light themes.
+    return if (darkTheme) {
+        Color.White.copy(alpha = 0.16f)
+    } else {
+        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f)
+    }
 }
 
 internal val LocalPlayerControlBlendMode = compositionLocalOf<BlendMode?> { null }
@@ -176,35 +182,6 @@ fun PlayerPrimaryControls(
         animationSpec = spring(dampingRatio = 0.6f, stiffness = 500f),
         label = "playPauseWeight",
     )
-    val backButtonWeight by animateFloatAsState(
-        targetValue =
-            if (isPrevPressed) {
-                0.9f
-            } else if (isPlayPausePressed) {
-                0.4f
-            } else if (isNextPressed) {
-                0.5f
-            } else {
-                0.6f
-            },
-        animationSpec = spring(dampingRatio = 0.6f, stiffness = 500f),
-        label = "backButtonWeight",
-    )
-    val nextButtonWeight by animateFloatAsState(
-        targetValue =
-            if (isNextPressed) {
-                0.9f
-            } else if (isPlayPausePressed) {
-                0.4f
-            } else if (isPrevPressed) {
-                0.5f
-            } else {
-                0.6f
-            },
-        animationSpec = spring(dampingRatio = 0.6f, stiffness = 500f),
-        label = "nextButtonWeight",
-    )
-
     val effectiveSideButtonHeight = sideButtonHeight ?: buttonHeight
     val isCompact = buttonHeight < 52.dp
     val minPlayWidth =
@@ -217,15 +194,8 @@ fun PlayerPrimaryControls(
         } else {
             160.dp
         }
-    val sideShape = RoundedCornerShape(effectiveSideButtonHeight / 2)
-    val playShape =
-        if (useRoundedRect) {
-            RoundedCornerShape(16.dp)
-        } else if (isCompact) {
-            if (isPlaying) RoundedCornerShape(14.dp) else RoundedCornerShape(28.dp)
-        } else {
-            if (isPlaying) RoundedCornerShape(20.dp) else RoundedCornerShape(48.dp)
-        }
+    val sideShape = CircleShape
+    val playShape = if (useRoundedRect) RoundedCornerShape(16.dp) else CircleShape
     val iconSize = if (isCompact) 20.dp else 24.dp
     val loadingText = stringResource(Res.string.loading)
 
@@ -249,7 +219,8 @@ fun PlayerPrimaryControls(
                 Modifier
                     .height(effectiveSideButtonHeight)
                     .pointerHoverIcon(PointerIcon.Hand)
-                    .weight(backButtonWeight)
+                    .width(effectiveSideButtonHeight)
+                    .playerGlassBorder(sideShape)
                     .tvFocusHighlight(sideShape, scale = 1f)
                     .playerControlBlend(),
         ) {
@@ -277,6 +248,7 @@ fun PlayerPrimaryControls(
                     .pointerHoverIcon(PointerIcon.Hand)
                     .widthIn(min = minPlayWidth)
                     .weight(playPauseWeight)
+                    .playerGlassBorder(playShape)
                     .tvFocusHighlight(playShape, scale = 1f, color = centerButtonContentColor)
                     .then(
                         if (playPauseFocusRequester != null) {
@@ -380,7 +352,8 @@ fun PlayerPrimaryControls(
                 Modifier
                     .height(effectiveSideButtonHeight)
                     .pointerHoverIcon(PointerIcon.Hand)
-                    .weight(nextButtonWeight)
+                    .width(effectiveSideButtonHeight)
+                    .playerGlassBorder(sideShape)
                     .tvFocusHighlight(sideShape, scale = 1f)
                     .playerControlBlend(),
         ) {
@@ -458,7 +431,7 @@ fun PlayerLikeShareButtons(
         ButtonGroup(
             overflowIndicator = { menuState -> ButtonGroupDefaults.OverflowIndicator(menuState) },
             expandedRatio = 1f,
-            horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             modifier =
                 Modifier
@@ -468,14 +441,15 @@ fun PlayerLikeShareButtons(
             if (!isTv) {
                 customItem(
                     buttonGroupContent = {
-                        val shareShape = ButtonGroupDefaults.connectedLeadingButtonShape
+                        val shareShape = CircleShape
                         Surface(
                             shape = shareShape,
                             color = playerInactiveControlContainerColor(),
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier =
                                 Modifier
-                                    .size(width = buttonWidth, height = groupHeight)
+                                    .size(width = groupHeight, height = groupHeight)
+                                    .playerGlassBorder(shareShape)
                                     .pointerInput(Unit) {
                                         awaitPointerEventScope {
                                             while (true) {
@@ -545,9 +519,9 @@ fun PlayerLikeShareButtons(
                         height = groupHeight,
                         modifier =
                             Modifier
-                                .width(buttonWidth)
+                                .width(groupHeight)
                                 .tvFocusHighlight(
-                                    if (isTv) RoundedCornerShape(50) else ButtonGroupDefaults.connectedTrailingButtonShape,
+                                    CircleShape,
                                     scale = 1f,
                                     color = if (isLiked) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.primary,
                                 ).semantics { contentDescription = likeDesc },
@@ -587,7 +561,7 @@ fun PlayerLikeShareButtons(
                 height = groupHeight,
                 modifier =
                     Modifier
-                        .width(buttonWidth)
+                        .width(groupHeight)
                         .semantics { contentDescription = moreDesc }
                         .navigationPopupSource(),
             ) {
