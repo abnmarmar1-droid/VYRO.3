@@ -37,6 +37,7 @@ import com.vyro.shared.generated.resources.import_action_start
 import com.vyro.shared.generated.resources.menu_paste
 import com.vyro.shared.generated.resources.or
 import com.vyro.shared.ui.components.ModalBottomSheet
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import com.vyro.shared.ui.components.rememberModalSheetState as rememberBottomSheetState
@@ -91,6 +92,7 @@ internal fun ProviderChoiceDialog(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes(),
+                border = playerGlassBorderStroke(),
             ) {
                 Text(stringResource(accountActionRes))
             }
@@ -140,6 +142,7 @@ internal fun ProviderChoiceDialog(
                 },
                 modifier = Modifier.fillMaxWidth(),
                 shapes = ButtonDefaults.shapes(),
+                border = playerGlassBorderStroke(),
             ) {
                 Text(stringResource(Res.string.import_action_start))
             }

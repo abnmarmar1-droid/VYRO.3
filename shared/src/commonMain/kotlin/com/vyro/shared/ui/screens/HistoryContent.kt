@@ -115,6 +115,7 @@ import com.vyro.shared.ui.components.LocalVisualWorkActive
 import com.vyro.shared.ui.components.PopupContent
 import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.RefreshIndicator
+import com.vyro.shared.ui.components.playerGlassBorder
 import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.SongSelectionMenuSheet
@@ -553,7 +554,7 @@ private fun EmptyHistory(onRefresh: (() -> Unit)?) {
         )
         if (onRefresh != null) {
             Spacer(Modifier.height(MdSpacing.xs))
-            FilledTonalIconButton(onClick = onRefresh, shapes = IconButtonDefaults.shapes()) {
+            FilledTonalIconButton(onClick = onRefresh, shapes = IconButtonDefaults.shapes(), modifier = Modifier.playerGlassBorder(CircleShape)) {
                 Icon(VyroIcons.Outlined.Refresh, stringResource(Res.string.history_refresh))
             }
         }

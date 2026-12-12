@@ -62,6 +62,7 @@ import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.android.ui.theme.VYROShapes
 import com.vyro.android.ui.component.DensityAwareDialog as Dialog
 import com.vyro.shared.ui.components.ModalSheetState as SheetState
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberModalSheetState as rememberBottomSheetState
 
 val LocalMenuState = compositionLocalOf { MenuState() }
@@ -139,6 +140,7 @@ fun AdaptiveModalBottomSheet(
                 color = containerColor,
                 contentColor = contentColor,
                 tonalElevation = tonalElevation,
+                border = playerGlassBorderStroke(),
             ) {
                 Column(
                     modifier =
@@ -285,6 +287,7 @@ fun BottomSheetMenu(
                     shape = VYROShapes.dialog,
                     color = background,
                     contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = playerGlassBorderStroke(),
                 ) {
                     Column(
                         modifier =

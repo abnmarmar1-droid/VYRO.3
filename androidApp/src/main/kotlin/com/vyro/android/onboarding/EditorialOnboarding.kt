@@ -54,6 +54,7 @@ import com.vyro.shared.state.GlobalYouTube
 import com.vyro.shared.state.GlobalYouTubeRepository
 import com.vyro.shared.ui.LocalIsTv
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.onboarding.OnboardingPage
 import com.vyro.shared.ui.onboarding.OnboardingPageContent
@@ -151,6 +152,7 @@ private fun FinishActions(
             onClick = onLogin,
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
             shapes = ButtonDefaults.shapes(),
+            border = playerGlassBorderStroke(),
         ) {
             Icon(VyroIcons.AutoMirrored.Filled.Login, contentDescription = null)
             Text(stringResource(Res.string.action_login), modifier = Modifier.padding(start = 10.dp))
@@ -227,6 +229,7 @@ private fun OnboardingAccountAvatar(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surfaceContainerHighest,
             modifier = Modifier.size(50.dp).align(Alignment.Center),
+            border = playerGlassBorderStroke(),
         ) {
             if (resolvedImage.isNullOrBlank()) {
                 Icon(account.fallbackIcon, contentDescription = null, modifier = Modifier.padding(13.dp))
@@ -246,6 +249,7 @@ private fun OnboardingAccountAvatar(
             color = if (migrated) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
             contentColor = if (migrated) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.size(21.dp).align(Alignment.BottomEnd),
+            border = playerGlassBorderStroke(),
         ) {
             Icon(
                 if (migrated) VyroIcons.Filled.Check else VyroIcons.Filled.Info,

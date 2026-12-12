@@ -85,6 +85,7 @@ import com.vyro.shared.state.GlobalYouTubeRepository
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.libraryArtwork
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.tv.tvFocusHighlight
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.koinInject
@@ -315,6 +316,7 @@ private fun PinnedPlaylistDialog(
                                         .clickable(enabled = enabled) { onToggle(playlist) },
                                 shape = RoundedCornerShape(12.dp),
                                 color = if (checked) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
+                                border = playerGlassBorderStroke(),
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),

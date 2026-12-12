@@ -454,6 +454,7 @@ fun TokenLoginScreen(
                         shape = RoundedCornerShape(28.dp),
                         color = MaterialTheme.colorScheme.errorContainer,
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                        border = playerGlassBorderStroke(),
                     ) {
                         Column(Modifier.fillMaxWidth().padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Icon(VyroIcons.Outlined.Warning, null)

@@ -65,6 +65,7 @@ import com.vyro.shared.generated.resources.settings_crash_reports_summary
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.PopupVisibility
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.settings.CapabilityStatusKey
 import com.vyro.shared.ui.settings.ClientAccessKey
@@ -234,6 +235,7 @@ internal fun ClientCapabilityLegend() {
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = CardShape,
             color = MaterialTheme.colorScheme.surfaceContainerLow,
+            border = playerGlassBorderStroke(),
         ) {
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 LegendEntry(title = stringResource(Res.string.devtools_playback_client_legend_content)) {

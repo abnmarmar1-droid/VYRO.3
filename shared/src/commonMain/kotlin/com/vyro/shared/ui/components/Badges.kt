@@ -127,6 +127,7 @@ fun NewBadge(modifier: Modifier = Modifier) {
             androidx.compose.foundation.shape
                 .RoundedCornerShape(2.dp),
         modifier = modifier.height(14.dp),
+        border = playerGlassBorderStroke(),
     ) {
         Box(
             modifier = Modifier.padding(horizontal = 4.dp),
@@ -204,6 +205,7 @@ fun SpeedDialPinBadge(modifier: Modifier = Modifier) {
         color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
         contentColor = MaterialTheme.colorScheme.primary,
         shadowElevation = 2.dp,
+        border = playerGlassBorderStroke(),
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(

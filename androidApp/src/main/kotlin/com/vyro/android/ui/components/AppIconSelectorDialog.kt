@@ -56,6 +56,7 @@ import com.vyro.shared.generated.resources.appearance_app_icon
 import com.vyro.shared.generated.resources.apply
 import com.vyro.shared.generated.resources.cancel
 import com.vyro.shared.ui.components.Dialog
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -78,6 +79,7 @@ fun AppIconSelectorDialog(
             shape = RoundedCornerShape(28.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             tonalElevation = 6.dp,
+            border = playerGlassBorderStroke(),
         ) {
             Column(
                 modifier = Modifier.padding(20.dp),
@@ -103,6 +105,7 @@ fun AppIconSelectorDialog(
                                 containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                             ),
                         shape = RoundedCornerShape(20.dp),
+                        border = playerGlassBorderStroke(),
                     ) {
                         Column(
                             modifier =
@@ -207,7 +210,7 @@ fun AppIconSelectorDialog(
                     TextButton(onClick = onDismiss) {
                         Text(stringResource(Res.string.cancel))
                     }
-                    Button(onClick = { onApply(selectedIcon) }) {
+                    Button(onClick = { onApply(selectedIcon) }, border = playerGlassBorderStroke()) {
                         Text(stringResource(Res.string.apply))
                     }
                 }

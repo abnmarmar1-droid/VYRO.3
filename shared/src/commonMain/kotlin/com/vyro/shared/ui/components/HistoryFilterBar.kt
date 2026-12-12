@@ -142,6 +142,7 @@ fun HistoryFilterBar(
                 color = searchBarColors.containerColor,
                 tonalElevation = 0.dp,
                 shadowElevation = 0.dp,
+                border = playerGlassBorderStroke(),
             )
         }
         FlowRow(

@@ -109,6 +109,7 @@ import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.SleepTimerDialog
 import com.vyro.shared.ui.components.TempoPitchControls
 import com.vyro.shared.ui.components.isDislikedAsState
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberModalSheetState
 import com.vyro.shared.ui.equalizer.EqualizerDialog
 import com.vyro.shared.ui.equalizer.MetroEqSheet
@@ -336,6 +337,7 @@ fun PlayerMenu(
                                         CardDefaults.cardColors(
                                             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                                         ),
+                                        border = playerGlassBorderStroke(),
                                 ) {
                                     Column(
                                         modifier = Modifier.padding(20.dp),

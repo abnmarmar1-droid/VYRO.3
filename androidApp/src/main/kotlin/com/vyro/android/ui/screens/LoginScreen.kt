@@ -95,6 +95,7 @@ import com.vyro.shared.ui.components.AccountPickerList
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
 import com.vyro.shared.ui.components.PopupVisibility
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.sanitizeDataSyncId
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -667,6 +668,7 @@ fun LoginScreen(
                                     RoundedCornerShape(100.dp),
                                 ),
                             shapes = ButtonDefaults.shapes(),
+                            border = playerGlassBorderStroke(),
                         ) { Text(stringResource(Res.string.continue_action)) }
                     },
                 )
@@ -699,6 +701,7 @@ fun LoginScreen(
                         },
                         modifier = Modifier.padding(top = 16.dp),
                         shapes = ButtonDefaults.shapes(),
+                        border = playerGlassBorderStroke(),
                     ) {
                         Text(stringResource(Res.string.retry))
                     }
@@ -763,6 +766,7 @@ fun LoginScreen(
                                     }
                                 },
                                 shapes = ButtonDefaults.shapes(),
+                                border = playerGlassBorderStroke(),
                             ) {
                                 Text(stringResource(Res.string.continue_action))
                             }

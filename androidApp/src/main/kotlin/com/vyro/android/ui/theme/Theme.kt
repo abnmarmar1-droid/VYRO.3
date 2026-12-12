@@ -9,6 +9,7 @@ import android.app.UiModeManager
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Build
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -29,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
@@ -45,6 +47,8 @@ import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.LocalIsTv
 import com.vyro.shared.ui.components.FocusOutlineProvider
 import com.vyro.shared.ui.haptics.VyroHapticsProvider
+import com.vyro.shared.ui.theme.glass
+import com.vyro.shared.ui.theme.glassOverlay
 import com.vyro.shared.ui.theme.parseThemeSeedColor
 import com.vyro.shared.ui.theme.ThemeColorExtractor
 import com.vyro.shared.ui.theme.animateColorScheme
@@ -153,7 +157,7 @@ fun VyroTheme(
             if (darkTheme && pureBlack) {
                 vyroSurfaceScheme.pureBlack()
             } else {
-                vyroSurfaceScheme
+                vyroSurfaceScheme.glass(translucentContainer = false)
             }
         }
 
@@ -173,7 +177,7 @@ fun VyroTheme(
     ) {
         CompositionLocalProvider(LocalIsTv provides isTv) {
             VyroHapticsProvider {
-                FocusOutlineProvider(enabled = isTv, content = content)
+                Box(Modifier.glassOverlay()) { FocusOutlineProvider(enabled = isTv, content = content) }
             }
         }
     }

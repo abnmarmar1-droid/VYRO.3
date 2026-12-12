@@ -185,6 +185,7 @@ import com.vyro.shared.ui.LocalIsTv
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.HistoryEntryGroupPosition
 import com.vyro.shared.ui.components.isLikedAsState
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.sliders.rememberWavePhase
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.LocalContentObscured
@@ -290,7 +291,8 @@ fun RecognitionScreen(
                             Intent(AndroidSettings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()),
                         )
                     }
-                }, shapes = ButtonDefaults.shapes()) {
+                }, shapes = ButtonDefaults.shapes(),
+                border = playerGlassBorderStroke(),) {
                     Text(stringResource(if (canRequestAgain) Res.string.try_again else Res.string.shortcut_open_settings))
                 }
             },
@@ -508,6 +510,7 @@ fun RecognitionHistoryContent(
                 shape = RoundedCornerShape(28.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 tonalElevation = 0.dp,
+                border = playerGlassBorderStroke(),
             ) {
                 SearchBarDefaults.InputField(
                     textFieldState = textFieldState,
@@ -616,6 +619,7 @@ private fun RecognitionHistoryRow(
                 .clickable(enabled = playable, onClick = onPlay),
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        border = playerGlassBorderStroke(),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -957,6 +961,7 @@ private fun RecognitionCaptureFooter(
                     onClick = onCancel,
                     modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
                     shapes = ButtonDefaults.shapes(),
+                    border = playerGlassBorderStroke(),
                 ) {
                     Icon(
                         imageVector = VyroIcons.Outlined.Close,
@@ -1086,6 +1091,7 @@ private fun RecognitionSuccessState(
             shape = RoundedCornerShape(8.dp),
             color = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            border = playerGlassBorderStroke(),
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -1110,6 +1116,7 @@ private fun RecognitionSuccessState(
             modifier = Modifier.size(200.dp),
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+            border = playerGlassBorderStroke(),
         ) {
             AsyncImage(
                 model = result.coverArtHqUrl ?: result.coverArtUrl,
@@ -1445,6 +1452,7 @@ private fun RecognitionMessageContent(
                 onClick = onRetry,
                 modifier = Modifier.tvFocusHighlight(RoundedCornerShape(100.dp)),
                 shapes = ButtonDefaults.shapes(),
+                border = playerGlassBorderStroke(),
             ) {
                 Icon(
                     imageVector = VyroIcons.Outlined.Refresh,

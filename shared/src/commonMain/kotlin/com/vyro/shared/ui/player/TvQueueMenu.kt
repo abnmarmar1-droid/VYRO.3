@@ -45,6 +45,7 @@ import com.vyro.shared.generated.resources.shuffle
 import com.vyro.shared.generated.resources.sleep_timer
 import com.vyro.shared.generated.resources.unlike
 import com.vyro.shared.ui.components.BasicAlertDialog
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.navigation.NavigationBackHandler
 import com.vyro.shared.ui.tv.RequestTvFocus
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -72,7 +73,7 @@ internal fun TvQueueMenu(
     ) {
         NavigationBackHandler(onBack = onDismiss)
         Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.CenterEnd) {
-            Surface(shape = RoundedCornerShape(24.dp), modifier = Modifier.width(360.dp)) {
+            Surface(shape = RoundedCornerShape(24.dp), modifier = Modifier.width(360.dp), border = playerGlassBorderStroke()) {
                 val focusRequester = remember { FocusRequester() }
                 Column(
                     modifier =

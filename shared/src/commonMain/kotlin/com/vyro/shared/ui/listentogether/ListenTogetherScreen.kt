@@ -2260,6 +2260,7 @@ private fun PendingActionButton(
         shape = shape,
         color = containerColor,
         contentColor = contentColor,
+        border = playerGlassBorderStroke(),
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = contentDescription, modifier = Modifier.size(24.dp))

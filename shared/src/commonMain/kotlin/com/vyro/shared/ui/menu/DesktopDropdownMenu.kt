@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.roundToIntRect
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.navigation.LocalNavigationContainerState
 import com.vyro.shared.ui.navigation.blockInput
 import com.vyro.shared.ui.theme.ComponentShapes
@@ -68,6 +69,7 @@ internal fun DesktopDropdownMenu(
             color = MenuDefaults.containerColor,
             tonalElevation = tonalElevation,
             shadowElevation = MenuDefaults.ShadowElevation,
+            border = playerGlassBorderStroke(),
         ) {
             Column(
                 modifier =

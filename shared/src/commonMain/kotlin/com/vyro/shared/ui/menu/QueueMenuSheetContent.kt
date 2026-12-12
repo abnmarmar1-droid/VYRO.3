@@ -47,6 +47,7 @@ import com.vyro.shared.generated.resources.action_like
 import com.vyro.shared.generated.resources.unlike
 import com.vyro.shared.ui.components.PlayerMenuAction
 import com.vyro.shared.ui.components.images.AsyncImage
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.theme.uiEnhanced
 import org.jetbrains.compose.resources.stringResource
@@ -197,6 +198,7 @@ private fun QueueMenuActionButton(
                         Modifier.clickable(onClick = onClick)
                     },
                 ),
+                border = playerGlassBorderStroke(),
     ) {
         Column(
             modifier = Modifier.padding(top = 14.dp, start = 12.dp, bottom = 14.dp, end = 12.dp),

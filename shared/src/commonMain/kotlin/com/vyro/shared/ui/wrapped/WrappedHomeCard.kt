@@ -42,6 +42,7 @@ import com.vyro.shared.generated.resources.wrapped_home_body
 import com.vyro.shared.generated.resources.wrapped_home_card_dismissed
 import com.vyro.shared.generated.resources.wrapped_home_title
 import com.vyro.shared.settings.Settings
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.utils.toPolygonShape
 import kotlinx.datetime.LocalDate
@@ -112,6 +113,7 @@ private fun WrappedHomeCardContent(
         shape = RoundedCornerShape(28.dp),
         color = container,
         contentColor = content,
+        border = playerGlassBorderStroke(),
     ) {
         Row(
             Modifier.padding(16.dp),

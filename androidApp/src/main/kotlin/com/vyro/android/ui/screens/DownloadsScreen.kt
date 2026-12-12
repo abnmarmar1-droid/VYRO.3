@@ -70,6 +70,7 @@ import com.vyro.shared.generated.resources.remove
 import com.vyro.shared.generated.resources.retry
 import com.vyro.shared.generated.resources.see_all
 import com.vyro.shared.settings.Settings
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -148,6 +149,7 @@ private fun DownloadsEmptyState(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 shape = MaterialTheme.shapes.extraLarge,
                 modifier = Modifier.size(112.dp),
+                border = playerGlassBorderStroke(),
             ) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Icon(
@@ -192,6 +194,7 @@ internal fun DownloadQueuePanel(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.medium,
         modifier = modifier.fillMaxWidth(),
+        border = playerGlassBorderStroke(),
     ) {
         Column(Modifier.padding(start = 16.dp, top = 12.dp, end = 4.dp, bottom = 4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {

@@ -123,6 +123,7 @@ import com.vyro.shared.generated.resources.crash_upload_failed
 import com.vyro.shared.generated.resources.crash_uploading
 import com.vyro.shared.ui.LocalIsTv
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.crash.CrashLogsScreen
 import com.vyro.shared.ui.crash.CrashScreenshotHint
 import com.vyro.shared.ui.crash.CrashScreenshotHintText
@@ -289,7 +290,7 @@ class CrashActivity : ComponentActivity() {
                 this.text = "VYRO ran into a problem.\n\n${crashLog.take(CRASH_DISPLAY_LIMIT)}"
             }
         val restart =
-            Button(this).apply {
+            Button(this, border = playerGlassBorderStroke()).apply {
                 this.text = getString(R.string.crash_restart)
                 setOnClickListener {
                     startActivity(Intent(this@CrashActivity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK))
@@ -297,7 +298,7 @@ class CrashActivity : ComponentActivity() {
                 }
             }
         val copy =
-            Button(this).apply {
+            Button(this, border = playerGlassBorderStroke()).apply {
                 this.text = getString(R.string.crash_copy_logs)
                 setOnClickListener {
                     runCatching {
@@ -438,6 +439,7 @@ private fun CrashScreen(
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.errorContainer,
                     contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                    border = playerGlassBorderStroke(),
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
@@ -489,6 +491,7 @@ private fun CrashScreen(
                                 interactionSource = interactionSource,
                                 shapes = ButtonDefaults.shapes(shape = shapes.shape, pressedShape = shapes.pressedShape),
                                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 12.dp),
+                                border = playerGlassBorderStroke(),
                             ) {
                                 Text(label, textAlign = TextAlign.Center)
                             }
@@ -543,6 +546,7 @@ private fun CrashUploadStatus(
         modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
+        border = playerGlassBorderStroke(),
     ) {
         when (state) {
             CrashUploadState.Idle -> {

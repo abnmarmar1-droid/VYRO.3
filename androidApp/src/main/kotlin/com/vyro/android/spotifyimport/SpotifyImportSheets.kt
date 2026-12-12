@@ -67,6 +67,7 @@ import com.vyro.shared.generated.resources.spotify_track_limit_warning
 import com.vyro.shared.spotifyimport.SpotifyImportManager
 import com.vyro.shared.ui.components.ExpressiveFilterChip
 import com.vyro.shared.ui.components.images.AsyncImage
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import meow.nyx.spotlib.PlaylistMeta
 import org.jetbrains.compose.resources.pluralStringResource
@@ -206,7 +207,7 @@ internal fun SpotifyPlaylistPickerSheet(
                     Text(androidStringResource(android.R.string.cancel))
                 }
                 Spacer(Modifier.weight(1f))
-                Button(onClick = onReview, enabled = selectedUris.isNotEmpty(), shapes = ButtonDefaults.shapes()) {
+                Button(onClick = onReview, enabled = selectedUris.isNotEmpty(), shapes = ButtonDefaults.shapes(), border = playerGlassBorderStroke()) {
                     Text(stringResource(Res.string.spotify_import_review, selectedUris.size))
                 }
             }
@@ -374,7 +375,7 @@ internal fun SpotifyPlaylistPreviewSheet(
                     Text(stringResource(Res.string.back))
                 }
                 Spacer(Modifier.weight(1f))
-                Button(onClick = onContinue, shapes = ButtonDefaults.shapes()) {
+                Button(onClick = onContinue, shapes = ButtonDefaults.shapes(), border = playerGlassBorderStroke()) {
                     Text(stringResource(Res.string.continue_action))
                 }
             }

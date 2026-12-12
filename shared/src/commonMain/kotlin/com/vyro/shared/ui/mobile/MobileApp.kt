@@ -279,7 +279,6 @@ import com.vyro.shared.ui.settings.rememberIosFontActions
 import com.vyro.shared.ui.settings.rememberIosLogExportAction
 import com.vyro.shared.ui.theme.MdSpacing
 import com.vyro.shared.ui.theme.VyroTheme
-import com.vyro.shared.ui.theme.glassBackdrop
 import com.vyro.shared.ui.theme.rememberArtworkSeedColor
 import com.vyro.shared.ui.theme.resolveThemeSeedColor
 import com.vyro.shared.ui.utils.rememberFileSizeFormatter
@@ -887,10 +886,9 @@ fun MobileApp(
                     // The floating bar already reserves the bottom system inset.
                     modifier =
                         Modifier
-                            .glassBackdrop()
                             .nestedScroll(navigationScrollConnection)
                             .consumeWindowInsets(PaddingValues(bottom = floatingContentInset)),
-                    containerColor = Color.Transparent,
+                    containerColor = MaterialTheme.colorScheme.surface,
                     topBar = {
                         if (isTopLevelRoute) {
                             TopAppBar(

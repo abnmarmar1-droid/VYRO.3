@@ -167,6 +167,7 @@ fun CollectionFilterBar(
                 color = searchBarColors.containerColor,
                 tonalElevation = 0.dp,
                 shadowElevation = 0.dp,
+                border = playerGlassBorderStroke(),
             )
         }
         val effectiveSort = resolveCollectionFilterSort(sort, text.sortLabels.keys)

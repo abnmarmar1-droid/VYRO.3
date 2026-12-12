@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
@@ -41,6 +42,8 @@ import com.vyro.shared.generated.resources.copy
 import com.vyro.shared.generated.resources.devtools_playback_log_count
 import com.vyro.shared.generated.resources.devtools_playback_log_title
 import com.vyro.shared.generated.resources.share
+import com.vyro.shared.ui.components.playerGlassBorder
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.utils.DragScrollableColumn
 import com.vyro.shared.youtube.playback.PlaybackEventLog
@@ -84,6 +87,7 @@ fun PlaybackEventLogSection(
             modifier = Modifier.padding(horizontal = 16.dp),
             shape = RoundedCornerShape(20.dp),
             color = Color.Black,
+            border = playerGlassBorderStroke(),
         ) {
             Text(
                 text = stringResource(Res.string.devtools_playback_log_count, events.size),
@@ -132,6 +136,7 @@ fun PlaybackEventLogSection(
                         contentColor = MaterialTheme.colorScheme.onErrorContainer,
                     ),
                 shapes = IconButtonDefaults.shapes(),
+                modifier = Modifier.playerGlassBorder(CircleShape),
             ) {
                 Icon(VyroIcons.Default.Delete, contentDescription = stringResource(Res.string.clear))
             }
@@ -141,6 +146,7 @@ fun PlaybackEventLogSection(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = RoundedCornerShape(20.dp),
             color = Color.Black,
+            border = playerGlassBorderStroke(),
         ) {
             DragScrollableColumn(
                 modifier =

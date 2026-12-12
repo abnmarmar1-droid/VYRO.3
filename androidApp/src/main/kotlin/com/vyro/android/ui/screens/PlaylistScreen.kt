@@ -160,6 +160,7 @@ import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.SongSelectionControls
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.isLikedAsState
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.navigationPopupSource
 import com.vyro.shared.ui.screens.PlaylistContent
@@ -1364,6 +1365,7 @@ private fun AddSongResultRow(
             Modifier
                 .fillMaxWidth()
                 .padding(vertical = 4.dp),
+                border = playerGlassBorderStroke(),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),

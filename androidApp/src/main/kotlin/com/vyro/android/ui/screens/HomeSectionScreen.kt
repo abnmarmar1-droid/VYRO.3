@@ -49,6 +49,7 @@ import com.vyro.shared.model.YTItem
 import com.vyro.shared.model.isAvailableOffline
 import com.vyro.shared.model.isVideoShelf
 import com.vyro.shared.settings.BlockedContent
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.screens.BrowseContent
 import com.vyro.shared.ui.screens.HomeShelfBuilder
@@ -205,6 +206,7 @@ internal fun HomeSectionActions(
                 onClick = onPlayAll,
                 modifier = Modifier.weight(1f).tvFocusHighlight(),
                 shapes = ButtonDefaults.shapes(),
+                border = playerGlassBorderStroke(),
             ) {
                 Icon(VyroIcons.Default.PlayArrow, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
@@ -214,6 +216,7 @@ internal fun HomeSectionActions(
                 onClick = onShuffle,
                 modifier = Modifier.weight(1f).tvFocusHighlight(),
                 shapes = ButtonDefaults.shapes(),
+                border = playerGlassBorderStroke(),
             ) {
                 Icon(VyroIcons.Rounded.Shuffle, contentDescription = null)
                 Spacer(Modifier.width(8.dp))

@@ -233,6 +233,7 @@ private fun AppHeaderCard(
                 shape = RoundedCornerShape(28.dp),
                 color = colorScheme.primaryContainer,
                 modifier = Modifier.size(112.dp),
+                border = playerGlassBorderStroke(),
             ) {
                 Image(
                     painter = logo,
@@ -306,7 +307,7 @@ private fun InfoBadge(
     containerColor: Color,
     contentColor: Color,
 ) {
-    Surface(shape = RoundedCornerShape(20.dp), color = containerColor, contentColor = contentColor) {
+    Surface(shape = RoundedCornerShape(20.dp), color = containerColor, contentColor = contentColor, border = playerGlassBorderStroke()) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,

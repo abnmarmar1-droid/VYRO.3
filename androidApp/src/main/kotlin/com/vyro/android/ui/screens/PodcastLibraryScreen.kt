@@ -110,6 +110,8 @@ import com.vyro.shared.ui.components.ExpressiveFilterChip
 import com.vyro.shared.ui.components.SongThumbnailPlayingIndicator
 import com.vyro.shared.ui.components.libraryCover
 import com.vyro.shared.ui.components.menuAnchorSemantics
+import com.vyro.shared.ui.components.playerGlassBorder
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.BuiltinPlaylistMenuButton
 import com.vyro.shared.ui.menu.groupedMenuItemShapes
@@ -419,6 +421,7 @@ private fun AutoPlaylistCard(
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(18.dp),
+        border = playerGlassBorderStroke(),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp),
@@ -484,6 +487,7 @@ private fun PodcastShowRow(
                 .clip(RoundedCornerShape(18.dp))
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = playerGlassBorderStroke(),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             AsyncImage(
@@ -526,6 +530,7 @@ private fun PodcastLibraryChannelRow(
                 .clip(RoundedCornerShape(18.dp))
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = playerGlassBorderStroke(),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             AsyncImage(
@@ -661,7 +666,7 @@ private fun DownloadSortHeader(
             if (showSearch) {
                 FilledTonalIconButton(
                     onClick = onSearchToggle,
-                    modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape),
+                    modifier = (Modifier.size(40.dp).tvFocusHighlight(CircleShape)).playerGlassBorder(CircleShape),
                     colors =
                         IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor =
@@ -677,8 +682,7 @@ private fun DownloadSortHeader(
                                     MaterialTheme.colorScheme.onSecondaryContainer
                                 },
                         ),
-                    shapes = IconButtonDefaults.shapes(),
-                ) {
+                    shapes = IconButtonDefaults.shapes()) {
                     Icon(
                         if (searchOpen) VyroIcons.Default.Close else VyroIcons.Default.Search,
                         contentDescription = stringResource(if (searchOpen) Res.string.close else Res.string.search),
@@ -690,6 +694,7 @@ private fun DownloadSortHeader(
             shape = ToggleButtonDefaults.shape,
             color = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            border = playerGlassBorderStroke(),
         ) {
             Text(
                 "$count",
@@ -719,6 +724,7 @@ private fun PodcastLibraryEpisodeRow(
                 .clickable(onClick = onClick),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(18.dp),
+        border = playerGlassBorderStroke(),
     ) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(72.dp).clip(gridCellShape())) {

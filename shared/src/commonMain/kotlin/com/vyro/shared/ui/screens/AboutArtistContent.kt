@@ -114,6 +114,7 @@ import com.vyro.shared.model.ArtistItem
 import com.vyro.shared.ui.components.ExpandableText
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.loadingShimmer
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.ContentMaxWidth
 import com.vyro.shared.ui.utils.carouselScroll
@@ -440,7 +441,7 @@ fun AboutArtistContent(
                         Spacer(Modifier.height(12.dp))
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(data.tags) { tag ->
-                                Surface(shape = RoundedCornerShape(100.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+                                Surface(shape = RoundedCornerShape(100.dp), color = MaterialTheme.colorScheme.secondaryContainer, border = playerGlassBorderStroke()) {
                                     Text(
                                         tag,
                                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
@@ -642,6 +643,7 @@ private fun LastfmHintCard(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.fillMaxWidth(),
+        border = playerGlassBorderStroke(),
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(

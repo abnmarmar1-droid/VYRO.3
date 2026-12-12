@@ -309,6 +309,7 @@ import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.UnavailableSongSnackbar
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.lyrics.LyricsTranslationSnackbar
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberBottomSheetState
 import com.vyro.shared.ui.design.expressive.components.ExpressiveMiniPlayerHeight
 import com.vyro.shared.ui.haptics.HapticEvent
@@ -1963,6 +1964,7 @@ private fun ListenTogetherPlaybackRequestHandler(playerConnection: PlayerConnect
                         request = null
                     },
                     shapes = ButtonDefaults.shapes(),
+                    border = playerGlassBorderStroke(),
                 ) {
                     Text(stringResource(Res.string.listen_together_guest_queue))
                 }

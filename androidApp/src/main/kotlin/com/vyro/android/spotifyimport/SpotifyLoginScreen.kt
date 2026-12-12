@@ -57,6 +57,7 @@ import com.vyro.shared.generated.resources.spotify_sign_in_again
 import com.vyro.shared.playlistimport.awaitProviderCredentials
 import com.vyro.shared.spotifyimport.spotifySessionCookie
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.utils.BlockScreenshots
 import kotlinx.coroutines.launch
@@ -224,6 +225,7 @@ fun SpotifyLoginScreen(
                                 },
                                 modifier = Modifier.padding(top = 16.dp),
                                 shapes = ButtonDefaults.shapes(),
+                                border = playerGlassBorderStroke(),
                             ) {
                                 Text(stringResource(Res.string.retry))
                             }
@@ -238,6 +240,7 @@ fun SpotifyLoginScreen(
                                     },
                                     modifier = Modifier.padding(top = 8.dp),
                                     shapes = ButtonDefaults.shapes(),
+                                    border = playerGlassBorderStroke(),
                                 ) {
                                     Text(stringResource(Res.string.spotify_sign_in_again))
                                 }

@@ -112,7 +112,7 @@ fun ConnectedDevicesContent(
                         heading()
                     },
             )
-            FilledTonalIconButton(onClick = onClose, modifier = closeButtonModifier, shapes = IconButtonDefaults.shapes()) {
+            FilledTonalIconButton(onClick = onClose, modifier = (closeButtonModifier).playerGlassBorder(CircleShape), shapes = IconButtonDefaults.shapes()) {
                 Icon(VyroIcons.Outlined.Close, stringResource(Res.string.close))
             }
         }

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.vyro.shared.generated.resources.Res
 import com.vyro.shared.generated.resources.copied
 import com.vyro.shared.generated.resources.error_occurred
+import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.theme.MdSpacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -48,6 +49,7 @@ fun ErrorBox(error: String) {
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             contentColor = MaterialTheme.colorScheme.onSurface,
             tonalElevation = 0.dp,
+            border = playerGlassBorderStroke(),
         ) {
             SelectionContainer(
                 Modifier

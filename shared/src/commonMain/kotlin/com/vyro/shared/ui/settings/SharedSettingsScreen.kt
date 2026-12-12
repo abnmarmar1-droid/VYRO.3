@@ -1156,6 +1156,7 @@ private fun SettingsItemRow(
             modifier = Modifier.fillMaxWidth(),
             shape = connectedShape(first, last, outer = 20.dp, inner = 5.dp),
             color = MaterialTheme.colorScheme.settingsRowContainerColor(),
+            border = playerGlassBorderStroke(),
         ) {
             Box(Modifier.alpha(if (item.enabled) 1f else 0.38f)) {
                 item.customContent?.invoke(onSettingValueChanged)

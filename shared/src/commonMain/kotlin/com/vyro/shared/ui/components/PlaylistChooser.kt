@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
@@ -181,6 +182,7 @@ fun PlaylistChooserContent(
                     onClick = onDismiss,
                     enabled = !busy,
                     shapes = IconButtonDefaults.shapes(),
+                    modifier = Modifier.playerGlassBorder(CircleShape),
                 ) {
                     Icon(
                         imageVector = VyroIcons.Outlined.Close,
