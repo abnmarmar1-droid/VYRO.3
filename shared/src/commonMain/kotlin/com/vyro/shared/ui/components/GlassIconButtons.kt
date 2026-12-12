@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -47,7 +48,7 @@ private fun GlassPlainIconButton(
 ) {
     val fill = playerInactiveControlContainerColor()
     val glassColors = if (colors.isPlain()) colors.copy(containerColor = fill) else colors
-    val buttonModifier = Modifier.size(GlassButtonSize).border(1.dp, GlassRimBrush, shape)
+    val buttonModifier = Modifier.size(GlassButtonSize)
     Box(modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center) {
         if (shapes != null) {
             M3IconButton(
@@ -57,7 +58,7 @@ private fun GlassPlainIconButton(
                 colors = glassColors,
                 interactionSource = interactionSource,
                 shapes = shapes,
-                content = content,
+                content = { GlassRimContent(shape, content) },
             )
         } else {
             M3IconButton(
@@ -67,7 +68,7 @@ private fun GlassPlainIconButton(
                 colors = glassColors,
                 interactionSource = interactionSource,
                 shape = shape,
-                content = content,
+                content = { GlassRimContent(shape, content) },
             )
         }
     }
@@ -102,6 +103,15 @@ private fun tonalGlassColors(colors: IconButtonColors): IconButtonColors {
     return if (colors.containerColor == default || colors.isPlain()) colors.copy(containerColor = playerInactiveControlContainerColor()) else colors
 }
 
+/** Draws the glass rim inside the button, exactly on the edge of its fill (so there is never an outer ring). */
+@Composable
+private fun GlassRimContent(
+    shape: Shape,
+    content: @Composable () -> Unit,
+) {
+    Box(Modifier.fillMaxSize().glassRim(shape), contentAlignment = Alignment.Center) { content() }
+}
+
 /** The glass rim as a modifier, for rows, cards and other containers that should match the glass buttons. */
 fun Modifier.glassRim(shape: Shape): Modifier = border(1.dp, GlassRimBrush, shape)
 
@@ -118,12 +128,12 @@ fun FilledTonalIconButton(
     Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
         M3FilledTonalIconButton(
             onClick = onClick,
-            modifier = Modifier.matchParentSize().glassRim(shapes.shape),
+            modifier = Modifier.matchParentSize(),
             enabled = enabled,
             colors = tonalGlassColors(colors),
             interactionSource = interactionSource,
             shapes = shapes,
-            content = content,
+            content = { GlassRimContent(shapes.shape, content) },
         )
     }
 }
@@ -141,12 +151,12 @@ fun FilledTonalIconButton(
     Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
         M3FilledTonalIconButton(
             onClick = onClick,
-            modifier = Modifier.matchParentSize().glassRim(shape),
+            modifier = Modifier.matchParentSize(),
             enabled = enabled,
             colors = tonalGlassColors(colors),
             interactionSource = interactionSource,
             shape = shape,
-            content = content,
+            content = { GlassRimContent(shape, content) },
         )
     }
 }
@@ -164,12 +174,12 @@ fun FilledIconButton(
     Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
         M3FilledIconButton(
             onClick = onClick,
-            modifier = Modifier.matchParentSize().glassRim(shapes.shape),
+            modifier = Modifier.matchParentSize(),
             enabled = enabled,
             colors = colors,
             interactionSource = interactionSource,
             shapes = shapes,
-            content = content,
+            content = { GlassRimContent(shapes.shape, content) },
         )
     }
 }
@@ -187,12 +197,12 @@ fun FilledIconButton(
     Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
         M3FilledIconButton(
             onClick = onClick,
-            modifier = Modifier.matchParentSize().glassRim(shape),
+            modifier = Modifier.matchParentSize(),
             enabled = enabled,
             colors = colors,
             interactionSource = interactionSource,
             shape = shape,
-            content = content,
+            content = { GlassRimContent(shape, content) },
         )
     }
 }
