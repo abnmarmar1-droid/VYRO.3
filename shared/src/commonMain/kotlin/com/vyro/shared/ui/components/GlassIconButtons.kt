@@ -9,7 +9,9 @@ import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonShapes
 import androidx.compose.runtime.Composable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.unit.dp
@@ -37,7 +39,7 @@ fun IconButton(
     enabled: Boolean = true,
     colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
-    shapes: IconButtonShapes = IconButtonDefaults.shapes(),
+    shapes: IconButtonShapes,
     content: @Composable () -> Unit,
 ) {
     M3IconButton(
@@ -58,7 +60,7 @@ fun FilledTonalIconButton(
     enabled: Boolean = true,
     colors: IconButtonColors = IconButtonDefaults.filledTonalIconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
-    shapes: IconButtonShapes = IconButtonDefaults.shapes(),
+    shapes: IconButtonShapes,
     content: @Composable () -> Unit,
 ) {
     M3FilledTonalIconButton(
@@ -79,7 +81,7 @@ fun FilledIconButton(
     enabled: Boolean = true,
     colors: IconButtonColors = IconButtonDefaults.filledIconButtonColors(),
     interactionSource: MutableInteractionSource? = null,
-    shapes: IconButtonShapes = IconButtonDefaults.shapes(),
+    shapes: IconButtonShapes,
     content: @Composable () -> Unit,
 ) {
     M3FilledIconButton(
@@ -89,6 +91,70 @@ fun FilledIconButton(
         colors = colors,
         interactionSource = interactionSource,
         shapes = shapes,
+        content = content,
+    )
+}
+
+// Overloads taking a plain Shape (same as Material's classic API); they are used when no `shapes` is passed.
+@Composable
+fun IconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
+    interactionSource: MutableInteractionSource? = null,
+    shape: Shape = CircleShape,
+    content: @Composable () -> Unit,
+) {
+    M3IconButton(
+        onClick = onClick,
+        modifier = modifier.border(1.dp, GlassRimBrush, shape),
+        enabled = enabled,
+        colors = colors.glassContainer(),
+        interactionSource = interactionSource,
+        shape = shape,
+        content = content,
+    )
+}
+
+@Composable
+fun FilledTonalIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: IconButtonColors = IconButtonDefaults.filledTonalIconButtonColors(),
+    interactionSource: MutableInteractionSource? = null,
+    shape: Shape = CircleShape,
+    content: @Composable () -> Unit,
+) {
+    M3FilledTonalIconButton(
+        onClick = onClick,
+        modifier = modifier.border(1.dp, GlassRimBrush, shape),
+        enabled = enabled,
+        colors = colors.translucentContainer(0.40f),
+        interactionSource = interactionSource,
+        shape = shape,
+        content = content,
+    )
+}
+
+@Composable
+fun FilledIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: IconButtonColors = IconButtonDefaults.filledIconButtonColors(),
+    interactionSource: MutableInteractionSource? = null,
+    shape: Shape = CircleShape,
+    content: @Composable () -> Unit,
+) {
+    M3FilledIconButton(
+        onClick = onClick,
+        modifier = modifier.border(1.dp, GlassRimBrush, shape),
+        enabled = enabled,
+        colors = colors,
+        interactionSource = interactionSource,
+        shape = shape,
         content = content,
     )
 }
