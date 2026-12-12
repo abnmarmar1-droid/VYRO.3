@@ -221,7 +221,6 @@ fun ModalBottomSheet(
                             color = containerColor,
                             contentColor = contentColor,
                             tonalElevation = tonalElevation,
-                            border = playerGlassBorderStroke(),
                         ) {
                             Column(
                                 Modifier

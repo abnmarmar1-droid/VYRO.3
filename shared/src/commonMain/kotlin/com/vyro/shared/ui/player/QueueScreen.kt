@@ -1059,7 +1059,6 @@ private fun QueueBottomToolbar(
                     shape = RoundedCornerShape(16.dp),
                     color = MaterialTheme.colorScheme.tertiaryFixedDim.copy(alpha = 0.85f),
                     contentColor = MaterialTheme.colorScheme.onTertiaryFixedVariant,
-                    border = playerGlassBorderStroke(),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -1087,7 +1086,6 @@ private fun QueueBottomToolbar(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.tertiaryFixedDim.copy(alpha = 0.85f),
                 contentColor = MaterialTheme.colorScheme.onTertiaryFixedVariant,
-                border = playerGlassBorderStroke(),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -1194,7 +1192,6 @@ private fun PlaylistHeader(
                     Surface(
                         shape = RoundedCornerShape(100.dp),
                         color = MaterialTheme.colorScheme.secondaryContainer,
-                        border = playerGlassBorderStroke(),
                     ) {
                         IconButton(
                             onClick = onClearSelection,
@@ -1438,7 +1435,6 @@ private fun TrackItem(
                     contentDescription = trackActionDescription
                     selected = isSelected || isMoving
                 },
-                border = playerGlassBorderStroke(),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),

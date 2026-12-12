@@ -94,7 +94,6 @@ import com.vyro.shared.generated.resources.devtools_playback_benchmark_start
 import com.vyro.shared.generated.resources.devtools_playback_benchmark_title
 import com.vyro.shared.generated.resources.devtools_playback_sabr_clients
 import com.vyro.shared.settings.Settings
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.settings.ClientAccessLabel
 import com.vyro.shared.ui.settings.ClientCapabilityChips
@@ -449,7 +448,6 @@ private fun BenchmarkPresetCard(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             shape = BenchmarkCardShape,
             color = MaterialTheme.colorScheme.surfaceContainer,
-            border = playerGlassBorderStroke(),
         ) {
             Column(Modifier.alpha(if (enabled) 1f else 0.6f).padding(vertical = 8.dp)) {
                 presets.forEach { preset ->
@@ -516,7 +514,6 @@ private fun BenchmarkRunCard(
         modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 24.dp, end = 16.dp),
         shape = BenchmarkCardShape,
         color = MaterialTheme.colorScheme.surfaceContainer,
-        border = playerGlassBorderStroke(),
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -543,7 +540,6 @@ private fun BenchmarkRunCard(
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                border = playerGlassBorderStroke(),
             ) {
                 Row(
                     modifier =
@@ -592,14 +588,13 @@ private fun BenchmarkRunCard(
                         ),
                     modifier = Modifier.fillMaxWidth(),
                     shapes = ButtonDefaults.shapes(),
-                    border = playerGlassBorderStroke(),
                 ) {
                     Icon(VyroIcons.Default.Close, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(actionLabel)
                 }
             } else {
-                Button(onClick = onAction, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes(), border = playerGlassBorderStroke()) {
+                Button(onClick = onAction, modifier = Modifier.fillMaxWidth(), shapes = ButtonDefaults.shapes()) {
                     Icon(VyroIcons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
                     Text(actionLabel)

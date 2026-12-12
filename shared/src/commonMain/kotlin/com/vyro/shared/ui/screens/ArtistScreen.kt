@@ -184,7 +184,6 @@ import com.vyro.shared.ui.components.carouselArtworkShape
 import com.vyro.shared.ui.components.currentSongSemantics
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.loadingShimmer
-import com.vyro.shared.ui.components.playerGlassBorder
 import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberCurrentSongArtworkRotation
 import com.vyro.shared.ui.components.squareArtworkSlot
@@ -1294,8 +1293,9 @@ private fun ArtistActionRow(
             if (!isPlaceholder && onDownloadAllClick != null) {
                 FilledTonalIconButton(
                     onClick = onDownloadAllClick,
-                    modifier = (Modifier.size(rowHeight)).playerGlassBorder(CircleShape),
-                    shapes = IconButtonDefaults.shapes()) {
+                    modifier = Modifier.size(rowHeight),
+                    shapes = IconButtonDefaults.shapes(),
+                ) {
                     Icon(
                         VyroIcons.Outlined.Download,
                         stringResource(Res.string.artist_download_all),
@@ -1306,8 +1306,9 @@ private fun ArtistActionRow(
             if (!compact && onMenuClick != null) {
                 FilledTonalIconButton(
                     onClick = onMenuClick,
-                    modifier = (Modifier.size(rowHeight).navigationPopupSource()).playerGlassBorder(CircleShape),
-                    shapes = IconButtonDefaults.shapes()) {
+                    modifier = Modifier.size(rowHeight).navigationPopupSource(),
+                    shapes = IconButtonDefaults.shapes(),
+                ) {
                     Icon(VyroIcons.Default.MoreVert, stringResource(Res.string.artist_actions), modifier = Modifier.size(24.dp))
                 }
             }
@@ -1919,7 +1920,6 @@ private fun ArtistAbout(
         shape = RoundedCornerShape(16.dp),
         color = cardColor,
         contentColor = contentColor,
-        border = playerGlassBorderStroke(),
     ) {
         Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp)) {
             Text(

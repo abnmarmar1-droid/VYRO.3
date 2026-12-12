@@ -54,7 +54,6 @@ import com.vyro.shared.repository.LyricsRepository
 import com.vyro.shared.repository.isLocalLyricsProvider
 import com.vyro.shared.settings.Settings
 import com.vyro.shared.ui.components.lyrics.LyricsView
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.withPlaybackAnimationFrame
 import com.vyro.shared.viewmodels.PlayerViewModel
 import kotlinx.coroutines.CancellationException
@@ -174,7 +173,7 @@ fun LyricsSettingsPreview(
     val displayedProvider = if (isLocalLyricsProvider(provider)) stringResource(Res.string.local) else provider
     val providerText = displayedProvider?.let { stringResource(Res.string.lyrics_provided_by, it) }.orEmpty()
     val loadingText = stringResource(Res.string.loading)
-    Surface(modifier, shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer, border = playerGlassBorderStroke()) {
+    Surface(modifier, shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
         Column {
             Text(stringResource(Res.string.preview), style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(16.dp))
             when {

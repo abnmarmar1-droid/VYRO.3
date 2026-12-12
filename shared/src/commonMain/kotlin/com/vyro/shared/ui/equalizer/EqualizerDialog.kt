@@ -161,7 +161,6 @@ private fun EqualizerProfileDialog(
             color = AlertDialogDefaults.containerColor,
             tonalElevation = AlertDialogDefaults.TonalElevation,
             modifier = Modifier.heightIn(max = 600.dp),
-            border = playerGlassBorderStroke(),
         ) {
             Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Row(verticalAlignment = Alignment.Top) {

@@ -60,7 +60,6 @@ fun CastDeviceDialog(
             shape = AlertDialogDefaults.shape,
             color = AlertDialogDefaults.containerColor,
             tonalElevation = AlertDialogDefaults.TonalElevation,
-            border = playerGlassBorderStroke(),
         ) {
             ConnectedDevicesContent(
                 devices = devices,

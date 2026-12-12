@@ -8,7 +8,6 @@ import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
@@ -68,7 +67,7 @@ fun DesktopHorizontalScrollControls(
             enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
             exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
         ) {
-            FilledTonalIconButton(onClick = { scroll(false) }, shapes = IconButtonDefaults.shapes(), modifier = Modifier.playerGlassBorder(CircleShape)) {
+            FilledTonalIconButton(onClick = { scroll(false) }, shapes = IconButtonDefaults.shapes()) {
                 Icon(VyroIcons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(Res.string.previous))
             }
         }
@@ -78,7 +77,7 @@ fun DesktopHorizontalScrollControls(
             enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
             exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
         ) {
-            FilledTonalIconButton(onClick = { scroll(true) }, shapes = IconButtonDefaults.shapes(), modifier = Modifier.playerGlassBorder(CircleShape)) {
+            FilledTonalIconButton(onClick = { scroll(true) }, shapes = IconButtonDefaults.shapes()) {
                 Icon(VyroIcons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(Res.string.next))
             }
         }

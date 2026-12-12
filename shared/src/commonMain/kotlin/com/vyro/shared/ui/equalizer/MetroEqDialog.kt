@@ -32,7 +32,6 @@ import com.vyro.shared.generated.resources.Res
 import com.vyro.shared.generated.resources.close
 import com.vyro.shared.generated.resources.equalizer
 import com.vyro.shared.ui.components.BasicAlertDialog
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import org.jetbrains.compose.resources.stringResource
 
@@ -52,7 +51,6 @@ fun MetroEqDialog(
             shape = AlertDialogDefaults.shape,
             color = MaterialTheme.colorScheme.surface,
             modifier = Modifier.heightIn(max = 800.dp).fillMaxHeight(0.9f),
-            border = playerGlassBorderStroke(),
         ) {
             Column {
                 Row(

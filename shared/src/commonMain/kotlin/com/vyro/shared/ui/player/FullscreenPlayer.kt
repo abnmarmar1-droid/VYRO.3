@@ -121,7 +121,6 @@ import com.vyro.shared.ui.components.formatSleepTimerRemaining
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.lyrics.ActiveLyricsLineContent
 import com.vyro.shared.ui.components.lyrics.rememberCaptionLyricsPositionState
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberSheetBackProgress
 import com.vyro.shared.ui.components.sliders.collectPlaybackDisplayState
 import com.vyro.shared.ui.icons.VyroIcons
@@ -773,7 +772,6 @@ private fun SubtitleOverlay(
                         .wrapContentSize(Alignment.Center)
                         .animateContentSize(animationSpec = tween(200))
                         .widthIn(min = 120.dp, max = 600.dp),
-                        border = playerGlassBorderStroke(),
             ) {
                 Box(
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 10.dp),

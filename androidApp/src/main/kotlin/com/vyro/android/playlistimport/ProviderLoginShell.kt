@@ -49,7 +49,6 @@ import com.vyro.shared.generated.resources.back
 import com.vyro.shared.generated.resources.retry
 import com.vyro.shared.playlistimport.awaitProviderCredentials
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.utils.BlockScreenshots
 import org.jetbrains.compose.resources.StringResource
@@ -220,7 +219,6 @@ internal fun <Credentials> ProviderLoginShell(
                                 },
                                 modifier = Modifier.padding(top = 16.dp),
                                 shapes = ButtonDefaults.shapes(),
-                                border = playerGlassBorderStroke(),
                             ) {
                                 Text(stringResource(Res.string.retry))
                             }

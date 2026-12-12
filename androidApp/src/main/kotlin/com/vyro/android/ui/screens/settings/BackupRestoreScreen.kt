@@ -210,7 +210,6 @@ import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.ExpressiveFilterChip
 import com.vyro.shared.ui.components.PopupContent
 import com.vyro.shared.ui.components.PopupVisibility
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.menu.CsvColumnMappingDialog
 import com.vyro.shared.ui.navigation.navigationPopupSource
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -948,7 +947,7 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
             onDismissRequest = {},
             properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
         ) {
-            Surface(shape = MaterialTheme.shapes.extraLarge, border = playerGlassBorderStroke()) {
+            Surface(shape = MaterialTheme.shapes.extraLarge) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(32.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -1020,7 +1019,6 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         callback?.invoke(value)
                     },
                     shapes = ButtonDefaults.shapes(),
-                    border = playerGlassBorderStroke(),
                 ) {
                     Text(stringResource(Res.string.import_action_start))
                 }
@@ -1289,7 +1287,6 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                                 startUnifiedImport(data, destination)
                             },
                             shapes = ButtonDefaults.shapes(),
-                            border = playerGlassBorderStroke(),
                         ) {
                             Text(stringResource(Res.string.import_action_start))
                         }
@@ -1335,7 +1332,6 @@ fun BackupRestoreScreen(onNavigateBack: () -> Unit) {
                         clearRetainedPreparationResult()
                     },
                     shapes = ButtonDefaults.shapes(),
-                    border = playerGlassBorderStroke(),
                 ) {
                     Text(stringResource(Res.string.close))
                 }

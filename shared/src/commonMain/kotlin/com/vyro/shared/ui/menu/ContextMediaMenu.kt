@@ -99,7 +99,6 @@ import com.vyro.shared.ui.components.PlayerMenuActionIcon
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.isAutoPlaylistIcon
 import com.vyro.shared.ui.components.playbackMarquee
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.navigation.navigationPopupSource
 import com.vyro.shared.ui.theme.ComponentShapes
 import com.vyro.shared.ui.utils.verticalScrollWithDrag
@@ -317,7 +316,6 @@ fun CursorDropdownMenu(
                 color = MenuDefaults.containerColor,
                 tonalElevation = MenuDefaults.TonalElevation,
                 shadowElevation = MenuDefaults.ShadowElevation,
-                border = playerGlassBorderStroke(),
             ) {
                 Column(
                     modifier =
@@ -588,7 +586,6 @@ private fun ExpressiveMenuPrimaryActions(actions: List<PlayerMenuAction>) {
                                 Modifier
                             },
                         ),
-                        border = playerGlassBorderStroke(),
             ) {
                 Column(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 10.dp),

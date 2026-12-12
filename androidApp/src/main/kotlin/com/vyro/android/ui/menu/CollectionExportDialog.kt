@@ -46,7 +46,6 @@ import com.vyro.shared.generated.resources.exporting_collection
 import com.vyro.shared.model.SongItem
 import com.vyro.shared.ui.components.AlertDialog
 import com.vyro.shared.ui.components.BasicAlertDialog
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.utils.CollectionExportFormat
 import kotlinx.coroutines.Dispatchers
@@ -111,7 +110,6 @@ fun CollectionExportDialog(
                 shape = AlertDialogDefaults.shape,
                 color = AlertDialogDefaults.containerColor,
                 tonalElevation = AlertDialogDefaults.TonalElevation,
-                border = playerGlassBorderStroke(),
             ) {
                 Row(
                     modifier = Modifier.padding(24.dp),

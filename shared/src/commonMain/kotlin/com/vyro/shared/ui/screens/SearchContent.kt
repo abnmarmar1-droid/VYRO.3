@@ -831,7 +831,6 @@ private fun SearchSuggestionRow(
                 shape = RoundedCornerShape(100.dp),
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 modifier = Modifier.size(32.dp),
-                border = playerGlassBorderStroke(),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -1245,7 +1244,6 @@ private fun TopResultCard(
                 .padding(horizontal = 8.dp),
         shape = RoundedCornerShape(12.dp),
         color = MaterialTheme.colorScheme.surfaceBright,
-        border = playerGlassBorderStroke(),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             if (mainItem.thumbnail != null) {
@@ -1347,7 +1345,6 @@ private fun TopResultCard(
                                         shape = CircleShape,
                                         color = MaterialTheme.colorScheme.primary,
                                         contentColor = MaterialTheme.colorScheme.onPrimary,
-                                        border = playerGlassBorderStroke(),
                                     ) {
                                         Row(
                                             modifier = Modifier.fillMaxSize(),
@@ -1655,7 +1652,6 @@ private fun TopResultCard(
                                                 shape = RoundedCornerShape(100.dp),
                                                 color = MaterialTheme.colorScheme.primary,
                                                 contentColor = MaterialTheme.colorScheme.onPrimary,
-                                                border = playerGlassBorderStroke(),
                                             ) {
                                                 Row(
                                                     modifier = Modifier.padding(horizontal = 20.dp),
@@ -1729,7 +1725,6 @@ private fun TopResultCard(
                                         shape = RoundedCornerShape(100.dp),
                                         color = MaterialTheme.colorScheme.primary,
                                         contentColor = MaterialTheme.colorScheme.onPrimary,
-                                        border = playerGlassBorderStroke(),
                                     ) {
                                         Row(
                                             modifier = Modifier.fillMaxSize(),
@@ -2260,7 +2255,6 @@ private fun NoResultsFound(
                 shape = ComponentShapes.AlbumArtShape,
                 color = MaterialTheme.colorScheme.secondaryContainer,
                 modifier = Modifier.size(width = 136.dp, height = 112.dp).rotate(-45f),
-                border = playerGlassBorderStroke(),
             ) {
                 Box(
                     modifier = Modifier.fillMaxSize(),

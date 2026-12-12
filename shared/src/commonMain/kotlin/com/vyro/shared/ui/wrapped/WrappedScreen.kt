@@ -1118,7 +1118,6 @@ private fun WrappedListeningAge(
             shape = CircleShape,
             color = palette.sticker,
             contentColor = palette.onSticker,
-            border = playerGlassBorderStroke(),
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(

@@ -125,7 +125,6 @@ import com.vyro.shared.generated.resources.share
 import com.vyro.shared.ui.components.BlurredArtworkBackground
 import com.vyro.shared.ui.components.ContainedLoadingIndicator
 import com.vyro.shared.ui.components.images.ImageLoadingPlaceholder
-import com.vyro.shared.ui.components.playerGlassBorder
 import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.LocalNavSharedTransitionScope
@@ -500,7 +499,7 @@ private fun ViewerPageButton(
         enter = fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
         exit = fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
     ) {
-        FilledTonalIconButton(onClick = onClick, shapes = IconButtonDefaults.shapes(), modifier = Modifier.playerGlassBorder(CircleShape)) { Icon(icon, label) }
+        FilledTonalIconButton(onClick = onClick, shapes = IconButtonDefaults.shapes()) { Icon(icon, label) }
     }
 }
 
@@ -514,7 +513,7 @@ private fun ViewerTopBar(
 ) {
     val uriHandler = LocalUriHandler.current
     Box(modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp)) {
-        FilledTonalIconButton(onClick = onDismiss, modifier = (Modifier.align(Alignment.CenterStart)).playerGlassBorder(CircleShape), shapes = IconButtonDefaults.shapes()) {
+        FilledTonalIconButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterStart), shapes = IconButtonDefaults.shapes()) {
             Icon(VyroIcons.Outlined.Close, stringResource(Res.string.close))
         }
         if (count > 1) {
@@ -527,8 +526,9 @@ private fun ViewerTopBar(
         }
         FilledTonalIconButton(
             onClick = { runCatching { uriHandler.openUri(photo.url) } },
-            modifier = (Modifier.align(Alignment.CenterEnd)).playerGlassBorder(CircleShape),
-            shapes = IconButtonDefaults.shapes()) {
+            modifier = Modifier.align(Alignment.CenterEnd),
+            shapes = IconButtonDefaults.shapes(),
+        ) {
             Icon(VyroIcons.Outlined.Image, stringResource(Res.string.artist_photo_open_original))
         }
     }
@@ -636,7 +636,7 @@ private fun PhotoDetailsSheet(
                         ) { profileUrl?.let { runCatching { uriHandler.openUri(it) } } },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(40.dp), border = playerGlassBorderStroke()) {
+                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer, modifier = Modifier.size(40.dp)) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 if (details?.authorName != null) VyroIcons.Outlined.Person else VyroIcons.Outlined.Image,
@@ -708,8 +708,9 @@ private fun PhotoDetailsSheet(
             ) {
                 FilledTonalIconButton(
                     onClick = { actions.share(photo.pageUrl ?: photo.url) },
-                    modifier = (Modifier.size(56.dp)).playerGlassBorder(CircleShape),
-                    shapes = IconButtonDefaults.shapes()) { Icon(VyroIcons.Outlined.Share, stringResource(Res.string.share)) }
+                    modifier = Modifier.size(56.dp),
+                    shapes = IconButtonDefaults.shapes(),
+                ) { Icon(VyroIcons.Outlined.Share, stringResource(Res.string.share)) }
                 FilledTonalButton(
                     border = playerGlassBorderStroke(),
                     onClick = onSave,

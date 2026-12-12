@@ -616,7 +616,6 @@ fun YTGridItem(
                         modifier = Modifier.align(Alignment.BottomEnd).padding(4.dp),
                         shape = MaterialTheme.shapes.extraSmall,
                         color = MaterialTheme.colorScheme.inverseSurface,
-                        border = playerGlassBorderStroke(),
                     ) {
                         Text(
                             text = formatDuration(duration * 1000),

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
@@ -71,7 +70,6 @@ import com.vyro.shared.generated.resources.lyrics_offset_later
 import com.vyro.shared.generated.resources.milliseconds_unit
 import com.vyro.shared.generated.resources.settings_reset_to_default
 import com.vyro.shared.ui.LocalIsTv
-import com.vyro.shared.ui.components.playerGlassBorder
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.playback.retainPlaybackKeyFocus
 import com.vyro.shared.ui.tv.tvFocusHighlight
@@ -152,7 +150,6 @@ fun LyricsOffsetEditor(
                     },
                     colors = buttonColors,
                     shapes = IconButtonDefaults.shapes(),
-                    modifier = Modifier.playerGlassBorder(CircleShape),
                 ) {
                     Icon(VyroIcons.Filled.Check, contentDescription = stringResource(Res.string.done))
                 }
@@ -167,7 +164,8 @@ fun LyricsOffsetEditor(
                 onClick = { adjustOffset(-OFFSET_STEP_MS) },
                 colors = buttonColors,
                 shapes = IconButtonDefaults.shapes(),
-                modifier = (Modifier.size(56.dp)).playerGlassBorder(CircleShape)) {
+                modifier = Modifier.size(56.dp),
+            ) {
                 Icon(VyroIcons.Filled.Remove, contentDescription = stringResource(Res.string.lyrics_offset_decrease, OFFSET_STEP_MS))
             }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -266,7 +264,8 @@ fun LyricsOffsetEditor(
                 onClick = { adjustOffset(OFFSET_STEP_MS) },
                 colors = buttonColors,
                 shapes = IconButtonDefaults.shapes(),
-                modifier = (Modifier.size(56.dp)).playerGlassBorder(CircleShape)) {
+                modifier = Modifier.size(56.dp),
+            ) {
                 Icon(VyroIcons.Filled.Add, contentDescription = stringResource(Res.string.lyrics_offset_increase, OFFSET_STEP_MS))
             }
         }

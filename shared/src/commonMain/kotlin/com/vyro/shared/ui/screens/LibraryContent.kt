@@ -140,8 +140,6 @@ import com.vyro.shared.ui.components.albumPlayOverlay
 import com.vyro.shared.ui.components.libraryArtwork
 import com.vyro.shared.ui.components.libraryCover
 import com.vyro.shared.ui.components.menuAnchorSemantics
-import com.vyro.shared.ui.components.playerGlassBorder
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberItemPlayback
 import com.vyro.shared.ui.haptics.HapticEvent
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
@@ -875,7 +873,7 @@ private fun LibraryHeader(
                 }
                 FilledTonalIconButton(
                     onClick = onSearchToggle,
-                    modifier = (Modifier.size(40.dp).tvFocusHighlight(CircleShape)).playerGlassBorder(CircleShape),
+                    modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape),
                     colors =
                         IconButtonDefaults.filledTonalIconButtonColors(
                             containerColor =
@@ -891,7 +889,8 @@ private fun LibraryHeader(
                                     MaterialTheme.colorScheme.onSecondaryContainer
                                 },
                         ),
-                    shapes = IconButtonDefaults.shapes()) {
+                    shapes = IconButtonDefaults.shapes(),
+                ) {
                     Icon(
                         if (isSearchOpen) VyroIcons.Default.Close else VyroIcons.Default.Search,
                         contentDescription = text.search,
@@ -902,8 +901,9 @@ private fun LibraryHeader(
                 Box(Modifier.trackPressPosition { gridSizeMenuOffset = it.round() }) {
                     FilledTonalIconButton(
                         onClick = { gridSizeExpanded = true },
-                        modifier = (Modifier.size(40.dp).tvFocusHighlight(CircleShape).menuAnchorSemantics(gridSizeExpanded)).playerGlassBorder(CircleShape),
-                        shapes = IconButtonDefaults.shapes()) {
+                        modifier = Modifier.size(40.dp).tvFocusHighlight(CircleShape).menuAnchorSemantics(gridSizeExpanded),
+                        shapes = IconButtonDefaults.shapes(),
+                    ) {
                         Icon(VyroIcons.Outlined.Tune, contentDescription = stringResource(Res.string.display_density))
                     }
                     ExpressiveSelectionMenu(
@@ -1023,7 +1023,6 @@ private fun AutoPlaylistBadge(
         shape = RoundedCornerShape(50),
         color = MaterialTheme.colorScheme.primaryContainer,
         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        border = playerGlassBorderStroke(),
     ) {
         Text(
             label,

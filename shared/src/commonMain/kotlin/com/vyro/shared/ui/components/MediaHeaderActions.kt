@@ -132,8 +132,9 @@ fun InlineSearchRow(
                     if (onSearchToggle != null) {
                         FilledTonalIconButton(
                             onClick = onSearchToggle,
-                            modifier = (Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(CircleShape)).playerGlassBorder(CircleShape),
-                            shapes = IconButtonDefaults.shapes()) {
+                            modifier = Modifier.focusRequester(searchButtonFocus).tvFocusHighlight(CircleShape),
+                            shapes = IconButtonDefaults.shapes(),
+                        ) {
                             Icon(VyroIcons.Default.Search, stringResource(Res.string.search_songs))
                         }
                     }

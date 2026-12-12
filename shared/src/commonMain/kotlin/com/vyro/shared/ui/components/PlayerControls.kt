@@ -475,7 +475,6 @@ fun PlayerLikeShareButtons(
                                             }
                                         }
                                     },
-                                    border = playerGlassBorderStroke(),
                         ) {
                             Box(
                                 contentAlignment = Alignment.Center,

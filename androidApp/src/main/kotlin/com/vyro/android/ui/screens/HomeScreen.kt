@@ -99,7 +99,6 @@ import com.vyro.shared.ui.components.ChipShelf
 import com.vyro.shared.ui.components.HomeLoadingPlaceholder
 import com.vyro.shared.ui.components.PopupVisibility
 import com.vyro.shared.ui.components.RefreshIndicator
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.localizedYouTubeRequestError
 import com.vyro.shared.ui.navigation.LocalRootContentActive
@@ -305,7 +304,6 @@ fun HomeScreen(
                                     .focusRequester(initialTvFocusRequester)
                                     .tvFocusHighlight(),
                             shapes = ButtonDefaults.shapes(),
-                            border = playerGlassBorderStroke(),
                         ) {
                             Text(stringResource(if (showTopRefreshIndicator) Res.string.refreshing else Res.string.refresh))
                         }

@@ -81,7 +81,6 @@ import com.vyro.shared.model.SearchFilter
 import com.vyro.shared.model.SongItem
 import com.vyro.shared.model.YTItem
 import com.vyro.shared.ui.LocalIsTv
-import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.navigation.AdaptiveWidthBreakpoint
 import com.vyro.shared.ui.navigation.ContentMaxWidth
@@ -335,7 +334,6 @@ fun SearchBar(
                 color = searchBarColors.containerColor,
                 tonalElevation = 0.dp,
                 shadowElevation = 0.dp,
-                border = playerGlassBorderStroke(),
             )
         } else {
             val barHeight = if (isTv) 48.dp else 40.dp

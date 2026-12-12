@@ -45,7 +45,6 @@ fun GroupedListItem(
                 },
             color = colors.container,
             content = content,
-            border = playerGlassBorderStroke(),
         )
     }
 }

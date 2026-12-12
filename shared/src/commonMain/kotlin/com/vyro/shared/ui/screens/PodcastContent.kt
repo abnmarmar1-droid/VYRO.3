@@ -28,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -119,7 +118,6 @@ import com.vyro.shared.ui.components.SongThumbnailPlayingIndicator
 import com.vyro.shared.ui.components.episodeProgressFraction
 import com.vyro.shared.ui.components.images.AsyncImage
 import com.vyro.shared.ui.components.loadingShimmer
-import com.vyro.shared.ui.components.playerGlassBorder
 import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.icons.VyroIcons
 import com.vyro.shared.ui.menu.CursorDropdownMenu
@@ -470,14 +468,16 @@ private fun PodcastHeader(
             }
             FilledTonalIconButton(
                 onClick = onSearchClick,
-                modifier = (Modifier.size(36.dp)).playerGlassBorder(CircleShape),
-                shapes = IconButtonDefaults.shapes()) {
+                modifier = Modifier.size(36.dp),
+                shapes = IconButtonDefaults.shapes(),
+            ) {
                 Icon(VyroIcons.Default.Search, stringResource(Res.string.search_episodes))
             }
             FilledTonalIconButton(
                 onClick = onMenuClick,
-                modifier = (Modifier.size(36.dp).navigationPopupSource()).playerGlassBorder(CircleShape),
-                shapes = IconButtonDefaults.shapes()) {
+                modifier = Modifier.size(36.dp).navigationPopupSource(),
+                shapes = IconButtonDefaults.shapes(),
+            ) {
                 Icon(VyroIcons.Default.MoreVert, stringResource(Res.string.podcast_actions))
             }
         }
@@ -709,8 +709,9 @@ private fun EpisodeDetailsBody(
             FilledIconButton(
                 onClick = onPlay,
                 enabled = !episode.isUnavailable,
-                modifier = (Modifier.size(56.dp)).playerGlassBorder(CircleShape),
-                shapes = IconButtonDefaults.shapes()) {
+                modifier = Modifier.size(56.dp),
+                shapes = IconButtonDefaults.shapes(),
+            ) {
                 Icon(VyroIcons.Rounded.PlayArrow, stringResource(Res.string.play), Modifier.size(32.dp))
             }
         }

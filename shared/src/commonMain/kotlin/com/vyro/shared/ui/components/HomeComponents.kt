@@ -51,7 +51,6 @@ fun GenreCard(
         shape = shape,
         color = MaterialTheme.colorScheme.secondaryContainer,
         tonalElevation = 1.dp,
-        border = playerGlassBorderStroke(),
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
@@ -222,7 +221,6 @@ private fun SectionActionButton(
                 color = MaterialTheme.colorScheme.primary,
                 onClick = onClick,
                 content = content,
-                border = playerGlassBorderStroke(),
             )
         } else {
             Surface(
@@ -230,7 +228,6 @@ private fun SectionActionButton(
                 shape = RoundedCornerShape(100.dp),
                 color = MaterialTheme.colorScheme.primary,
                 content = content,
-                border = playerGlassBorderStroke(),
             )
         }
     }

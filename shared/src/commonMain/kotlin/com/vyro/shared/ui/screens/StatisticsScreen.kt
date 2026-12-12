@@ -147,7 +147,6 @@ import com.vyro.shared.ui.components.LoadingScreen
 import com.vyro.shared.ui.components.RefreshIndicator
 import com.vyro.shared.ui.components.ScrollingFabState
 import com.vyro.shared.ui.components.images.AsyncImage
-import com.vyro.shared.ui.components.playerGlassBorder
 import com.vyro.shared.ui.components.playerGlassBorderStroke
 import com.vyro.shared.ui.components.rememberScrollingFabState
 import com.vyro.shared.ui.components.withStaticCorners
@@ -957,7 +956,7 @@ private fun StatisticsCarousel(
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
             )
-            FilledIconButton(onClick = onOpenDetail, shapes = IconButtonDefaults.shapes(), modifier = Modifier.playerGlassBorder(CircleShape)) {
+            FilledIconButton(onClick = onOpenDetail, shapes = IconButtonDefaults.shapes()) {
                 Icon(VyroIcons.AutoMirrored.Filled.KeyboardArrowRight, stringResource(Res.string.see_all))
             }
         }

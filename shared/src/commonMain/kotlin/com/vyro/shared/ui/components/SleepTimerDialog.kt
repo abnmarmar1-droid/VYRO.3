@@ -134,7 +134,6 @@ fun SleepTimerDialog(
             shape = AlertDialogDefaults.shape,
             color = AlertDialogDefaults.containerColor,
             tonalElevation = AlertDialogDefaults.TonalElevation,
-            border = playerGlassBorderStroke(),
         ) {
             Column(
                 modifier = Modifier.padding(24.dp),
@@ -203,8 +202,9 @@ fun SleepTimerDialog(
                                     )
                                     FilledTonalIconButton(
                                         onClick = { expanded = !expanded },
-                                        modifier = (Modifier.tvFocusHighlight(CircleShape)).playerGlassBorder(CircleShape),
-                                        shapes = IconButtonDefaults.shapes()) {
+                                        modifier = Modifier.tvFocusHighlight(CircleShape),
+                                        shapes = IconButtonDefaults.shapes(),
+                                    ) {
                                         Icon(
                                             VyroIcons.Outlined.KeyboardArrowDown,
                                             stringResource(if (expanded) Res.string.collapse else Res.string.expand),

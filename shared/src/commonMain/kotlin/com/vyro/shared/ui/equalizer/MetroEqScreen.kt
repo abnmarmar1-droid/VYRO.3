@@ -746,7 +746,6 @@ private fun EqualizerGraph(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         shape = RoundedCornerShape(20.dp),
         color = backgroundColor,
-        border = playerGlassBorderStroke(),
     ) {
         Column(Modifier.fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Canvas(
