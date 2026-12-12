@@ -4,33 +4,73 @@ package com.vyro.shared.ui.components
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.IconButtonColors
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconButtonShapes
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.isSpecified
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.FilledIconButton as M3FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton as M3FilledTonalIconButton
 import androidx.compose.material3.IconButton as M3IconButton
 
 /**
- * Glass icon buttons: same look as the song options sheet (translucent white fill + thin light rim).
- * They have the same signature as the Material 3 buttons, so a file only has to import these instead of
- * `androidx.compose.material3.IconButton` / `FilledTonalIconButton` / `FilledIconButton` to get the glass style.
+ * Glass icon buttons. They look exactly like the player's control row: a frosted translucent fill
+ * ([playerInactiveControlContainerColor]) with the thin light rim ([GlassRimBrush]), always a 40dp circle.
+ * They have the same signatures as the Material 3 buttons, so a file only has to import these instead of
+ * `androidx.compose.material3.IconButton` / `FilledTonalIconButton` / `FilledIconButton`.
  */
-private val GlassFill = Color.White.copy(alpha = 0.08f)
+private val GlassButtonSize = 40.dp
 
-private fun IconButtonColors.glassContainer(): IconButtonColors =
-    copy(containerColor = if (containerColor.isSpecified && containerColor.alpha > 0.01f) containerColor else GlassFill)
+private fun IconButtonColors.isPlain(): Boolean = containerColor == Color.Unspecified || containerColor.alpha < 0.01f
 
-private fun IconButtonColors.translucentContainer(maxAlpha: Float): IconButtonColors =
-    copy(containerColor = containerColor.copy(alpha = minOf(containerColor.alpha, maxAlpha)))
+/** Plain icon button: always the same 40dp glass circle, centered inside the usual 48dp touch target. */
+@Composable
+private fun GlassPlainIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier,
+    enabled: Boolean,
+    colors: IconButtonColors,
+    interactionSource: MutableInteractionSource?,
+    shapes: IconButtonShapes?,
+    shape: Shape,
+    content: @Composable () -> Unit,
+) {
+    val fill = playerInactiveControlContainerColor()
+    val glassColors = if (colors.isPlain()) colors.copy(containerColor = fill) else colors
+    val buttonModifier = Modifier.size(GlassButtonSize).border(1.dp, GlassRimBrush, shape)
+    Box(modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center) {
+        if (shapes != null) {
+            M3IconButton(
+                onClick = onClick,
+                modifier = buttonModifier,
+                enabled = enabled,
+                colors = glassColors,
+                interactionSource = interactionSource,
+                shapes = shapes,
+                content = content,
+            )
+        } else {
+            M3IconButton(
+                onClick = onClick,
+                modifier = buttonModifier,
+                enabled = enabled,
+                colors = glassColors,
+                interactionSource = interactionSource,
+                shape = shape,
+                content = content,
+            )
+        }
+    }
+}
 
 @Composable
 fun IconButton(
@@ -41,16 +81,24 @@ fun IconButton(
     interactionSource: MutableInteractionSource? = null,
     shapes: IconButtonShapes,
     content: @Composable () -> Unit,
-) {
-    M3IconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shapes.shape),
-        enabled = enabled,
-        colors = colors.glassContainer(),
-        interactionSource = interactionSource,
-        shapes = shapes,
-        content = content,
-    )
+) = GlassPlainIconButton(onClick, modifier, enabled, colors, interactionSource, shapes, shapes.shape, content)
+
+@Composable
+fun IconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
+    interactionSource: MutableInteractionSource? = null,
+    shape: Shape = CircleShape,
+    content: @Composable () -> Unit,
+) = GlassPlainIconButton(onClick, modifier, enabled, colors, interactionSource, null, shape, content)
+
+@Composable
+private fun tonalGlassColors(colors: IconButtonColors): IconButtonColors {
+    // The default tonal fill becomes the glass fill; a colour chosen by the caller (selected state and so on) is kept.
+    val default = IconButtonDefaults.filledTonalIconButtonColors().containerColor
+    return if (colors.containerColor == default || colors.isPlain()) colors.copy(containerColor = playerInactiveControlContainerColor()) else colors
 }
 
 @Composable
@@ -67,9 +115,30 @@ fun FilledTonalIconButton(
         onClick = onClick,
         modifier = modifier.border(1.dp, GlassRimBrush, shapes.shape),
         enabled = enabled,
-        colors = colors.translucentContainer(0.40f),
+        colors = tonalGlassColors(colors),
         interactionSource = interactionSource,
         shapes = shapes,
+        content = content,
+    )
+}
+
+@Composable
+fun FilledTonalIconButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    colors: IconButtonColors = IconButtonDefaults.filledTonalIconButtonColors(),
+    interactionSource: MutableInteractionSource? = null,
+    shape: Shape = CircleShape,
+    content: @Composable () -> Unit,
+) {
+    M3FilledTonalIconButton(
+        onClick = onClick,
+        modifier = modifier.border(1.dp, GlassRimBrush, shape),
+        enabled = enabled,
+        colors = tonalGlassColors(colors),
+        interactionSource = interactionSource,
+        shape = shape,
         content = content,
     )
 }
@@ -91,49 +160,6 @@ fun FilledIconButton(
         colors = colors,
         interactionSource = interactionSource,
         shapes = shapes,
-        content = content,
-    )
-}
-
-// Overloads taking a plain Shape (same as Material's classic API); they are used when no `shapes` is passed.
-@Composable
-fun IconButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    colors: IconButtonColors = IconButtonDefaults.iconButtonColors(),
-    interactionSource: MutableInteractionSource? = null,
-    shape: Shape = CircleShape,
-    content: @Composable () -> Unit,
-) {
-    M3IconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shape),
-        enabled = enabled,
-        colors = colors.glassContainer(),
-        interactionSource = interactionSource,
-        shape = shape,
-        content = content,
-    )
-}
-
-@Composable
-fun FilledTonalIconButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    colors: IconButtonColors = IconButtonDefaults.filledTonalIconButtonColors(),
-    interactionSource: MutableInteractionSource? = null,
-    shape: Shape = CircleShape,
-    content: @Composable () -> Unit,
-) {
-    M3FilledTonalIconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shape),
-        enabled = enabled,
-        colors = colors.translucentContainer(0.40f),
-        interactionSource = interactionSource,
-        shape = shape,
         content = content,
     )
 }
