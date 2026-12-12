@@ -45,8 +45,6 @@ private val FloatingBarElementShadow = 2.dp
 fun Modifier.floatingBarCircle(): Modifier =
     this
         .size(FloatingBarElementSize)
-        .shadow(FloatingBarElementShadow, CircleShape)
-        .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
 
 /**
  * Icon button used by the top bar. Renders as a plain [IconButton] in the classic top bar,
@@ -62,16 +60,8 @@ fun TopBarIconButton(
     if (floating) {
         FilledTonalIconButton(
             onClick = onClick,
-            modifier =
-                modifier
-                    .size(FloatingBarElementSize)
-                    .shadow(2.dp, CircleShape),
+            modifier = modifier.size(40.dp),
             shape = CircleShape,
-            colors =
-                IconButtonDefaults.filledTonalIconButtonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
             content = content,
         )
     } else {
@@ -109,8 +99,7 @@ fun FloatingTopAppBar(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface,
-            shadowElevation = 2.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.48f)),
+            border = BorderStroke(1.dp, com.vyro.shared.ui.components.GlassRimBrush),
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 20.dp),

@@ -53,6 +53,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import com.vyro.shared.ui.components.IconButton
+import com.vyro.shared.ui.components.glassRim
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -1034,6 +1035,7 @@ internal fun SettingsNavigationRow(
                 .then(focusModifier(shape))
                 .clip(shape)
                 .background(containerColor)
+                .glassRim(shape)
                 .focusOutline(shape)
                 .clickable(interactionSource = interactionSource, indication = ripple(), onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 16.dp),

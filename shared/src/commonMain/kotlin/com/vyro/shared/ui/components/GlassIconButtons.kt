@@ -5,6 +5,7 @@ package com.vyro.shared.ui.components
 import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -101,6 +102,9 @@ private fun tonalGlassColors(colors: IconButtonColors): IconButtonColors {
     return if (colors.containerColor == default || colors.isPlain()) colors.copy(containerColor = playerInactiveControlContainerColor()) else colors
 }
 
+/** The glass rim as a modifier, for rows, cards and other containers that should match the glass buttons. */
+fun Modifier.glassRim(shape: Shape): Modifier = border(1.dp, GlassRimBrush, shape)
+
 @Composable
 fun FilledTonalIconButton(
     onClick: () -> Unit,
@@ -111,15 +115,17 @@ fun FilledTonalIconButton(
     shapes: IconButtonShapes,
     content: @Composable () -> Unit,
 ) {
-    M3FilledTonalIconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shapes.shape),
-        enabled = enabled,
-        colors = tonalGlassColors(colors),
-        interactionSource = interactionSource,
-        shapes = shapes,
-        content = content,
-    )
+    Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
+        M3FilledTonalIconButton(
+            onClick = onClick,
+            modifier = Modifier.matchParentSize().glassRim(shapes.shape),
+            enabled = enabled,
+            colors = tonalGlassColors(colors),
+            interactionSource = interactionSource,
+            shapes = shapes,
+            content = content,
+        )
+    }
 }
 
 @Composable
@@ -132,15 +138,17 @@ fun FilledTonalIconButton(
     shape: Shape = CircleShape,
     content: @Composable () -> Unit,
 ) {
-    M3FilledTonalIconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shape),
-        enabled = enabled,
-        colors = tonalGlassColors(colors),
-        interactionSource = interactionSource,
-        shape = shape,
-        content = content,
-    )
+    Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
+        M3FilledTonalIconButton(
+            onClick = onClick,
+            modifier = Modifier.matchParentSize().glassRim(shape),
+            enabled = enabled,
+            colors = tonalGlassColors(colors),
+            interactionSource = interactionSource,
+            shape = shape,
+            content = content,
+        )
+    }
 }
 
 @Composable
@@ -153,15 +161,17 @@ fun FilledIconButton(
     shapes: IconButtonShapes,
     content: @Composable () -> Unit,
 ) {
-    M3FilledIconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shapes.shape),
-        enabled = enabled,
-        colors = colors,
-        interactionSource = interactionSource,
-        shapes = shapes,
-        content = content,
-    )
+    Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
+        M3FilledIconButton(
+            onClick = onClick,
+            modifier = Modifier.matchParentSize().glassRim(shapes.shape),
+            enabled = enabled,
+            colors = colors,
+            interactionSource = interactionSource,
+            shapes = shapes,
+            content = content,
+        )
+    }
 }
 
 @Composable
@@ -174,13 +184,15 @@ fun FilledIconButton(
     shape: Shape = CircleShape,
     content: @Composable () -> Unit,
 ) {
-    M3FilledIconButton(
-        onClick = onClick,
-        modifier = modifier.border(1.dp, GlassRimBrush, shape),
-        enabled = enabled,
-        colors = colors,
-        interactionSource = interactionSource,
-        shape = shape,
-        content = content,
-    )
+    Box(modifier.defaultMinSize(GlassButtonSize, GlassButtonSize), contentAlignment = Alignment.Center) {
+        M3FilledIconButton(
+            onClick = onClick,
+            modifier = Modifier.matchParentSize().glassRim(shape),
+            enabled = enabled,
+            colors = colors,
+            interactionSource = interactionSource,
+            shape = shape,
+            content = content,
+        )
+    }
 }

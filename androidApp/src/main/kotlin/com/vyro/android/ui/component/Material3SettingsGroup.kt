@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.vyro.shared.ui.components.focusOutline
+import com.vyro.shared.ui.components.glassRim
 import com.vyro.shared.ui.haptics.HapticEvent
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
 import com.vyro.shared.ui.settings.settingsRowContainerColor
@@ -98,7 +99,7 @@ fun Material3SettingsGroup(
             if (currentItems.isNotEmpty()) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     currentItems.forEachIndexed { index, item ->
                         AnimatedVisibility(
@@ -154,6 +155,7 @@ private fun Material3SettingsItemRow(
                 .padding(horizontal = horizontalPadding)
                 .clip(shape)
                 .background(color = backgroundColor)
+                .glassRim(shape)
                 .focusOutline(shape)
                 .then(
                     if (item.checked != null) {

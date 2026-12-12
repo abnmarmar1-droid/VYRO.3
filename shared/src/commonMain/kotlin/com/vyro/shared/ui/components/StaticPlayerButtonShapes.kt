@@ -46,7 +46,7 @@ internal fun playerGroupButtonShapes(
 /** Width of an icon-only button in a player group of the given height: equal to the height, so the button is a circle. */
 internal fun playerGroupButtonWidth(height: Dp): Dp = height
 
-internal val GlassRimBrush =
+val GlassRimBrush =
     Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.40f), Color.White.copy(alpha = 0.05f)))
 
 /** Thin light rim that gives the translucent player controls their glass edge (for plain surfaces and icon buttons). */

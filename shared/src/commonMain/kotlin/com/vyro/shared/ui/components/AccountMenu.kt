@@ -272,6 +272,7 @@ internal fun AccountMenuContent(
                         .then(focusModifier(tokenShape))
                         .clip(tokenShape)
                         .background(colorScheme.surfaceContainer)
+                        .glassRim(tokenShape)
                         .clickable(interactionSource = tokenInteraction, indication = ripple(), role = Role.Button) {
                             onDismiss(onTokenLogin)
                         }.padding(horizontal = 16.dp, vertical = 12.dp),
@@ -440,7 +441,7 @@ private fun AccountMenuGroup(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp), content = content)
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 
 @Composable
@@ -487,6 +488,7 @@ private fun AccountMenuHero(
                 .then(focusModifier(heroShape))
                 .clip(heroShape)
                 .background(colorScheme.surfaceContainer)
+                .glassRim(heroShape)
                 .clickable(interactionSource = interactionSource, indication = ripple(), onClick = onClick)
                 .padding(start = 16.dp, top = 16.dp, bottom = 16.dp, end = if (isSignedIn) 4.dp else 16.dp),
         verticalAlignment = Alignment.CenterVertically,

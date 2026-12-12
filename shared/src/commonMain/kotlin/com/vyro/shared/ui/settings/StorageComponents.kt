@@ -177,12 +177,7 @@ private fun StorageTile(
 ) {
     val haptics = rememberVyroHaptics()
     val shape =
-        RoundedCornerShape(
-            topStart = if (isFirst) 24.dp else 4.dp,
-            topEnd = if (isFirst) 24.dp else 4.dp,
-            bottomStart = if (isLast) 24.dp else 4.dp,
-            bottomEnd = if (isLast) 24.dp else 4.dp,
-        )
+        RoundedCornerShape(28.dp)
     Surface(
         border = playerGlassBorderStroke(),
         modifier =

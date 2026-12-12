@@ -39,7 +39,7 @@ fun Material3MenuGroup(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items.forEachIndexed { index, item ->
             Material3MenuGroupItem(item, index, items.size)
@@ -53,13 +53,7 @@ internal fun Material3MenuGroupItem(
     index: Int,
     count: Int,
 ) {
-    val shape =
-        when {
-            count == 1 -> ComponentShapes.MenuGroupShape
-            index == 0 -> RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp, bottomStart = 5.dp, bottomEnd = 5.dp)
-            index == count - 1 -> RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
-            else -> RoundedCornerShape(5.dp)
-        }
+    val shape = RoundedCornerShape(28.dp)
 
     Card(
         border = playerGlassBorderStroke(),

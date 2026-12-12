@@ -37,8 +37,8 @@ fun segmentedGroupShape(
     isFirst: Boolean,
     isLast: Boolean,
     pressed: Boolean,
-    outer: Dp = 20.dp,
-    inner: Dp = 5.dp,
+    outer: Dp = 28.dp,
+    inner: Dp = 28.dp,
 ): Shape {
     val spec = MaterialTheme.motionScheme.fastSpatialSpec<Dp>()
     val top by animateDpAsState(if (isFirst || pressed) outer else inner, spec, label = "segmentTop")

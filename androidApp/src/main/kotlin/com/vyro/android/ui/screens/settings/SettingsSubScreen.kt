@@ -38,6 +38,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import com.vyro.shared.ui.components.IconButton
+import com.vyro.shared.ui.components.glassRim
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -263,7 +264,8 @@ internal fun SettingsSubScreenItemRow(
                     .background(
                         color = backgroundColor,
                         shape = shape,
-                    ).tvFocusHighlight(shape)
+                    ).glassRim(shape)
+                    .tvFocusHighlight(shape)
                     .then(
                         if (item.checked != null) {
                             Modifier.toggleable(
