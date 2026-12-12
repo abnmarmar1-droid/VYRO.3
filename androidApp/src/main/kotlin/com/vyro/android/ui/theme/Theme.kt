@@ -208,15 +208,15 @@ internal val VYROBrandSeed = Color(0xFF6F5BFF)
 internal object VYROShapes {
     val material =
         Shapes(
-            extraSmall = RoundedCornerShape(10.dp),
-            small = RoundedCornerShape(14.dp),
-            medium = RoundedCornerShape(20.dp),
-            large = RoundedCornerShape(26.dp),
-            extraLarge = RoundedCornerShape(30.dp),
+            extraSmall = RoundedCornerShape(16.dp),
+            small = RoundedCornerShape(20.dp),
+            medium = RoundedCornerShape(24.dp),
+            large = RoundedCornerShape(28.dp),
+            extraLarge = RoundedCornerShape(32.dp),
         )
-    val card = RoundedCornerShape(22.dp)
-    val dialog = RoundedCornerShape(26.dp)
-    val input = RoundedCornerShape(18.dp)
+    val card = RoundedCornerShape(28.dp)
+    val dialog = RoundedCornerShape(28.dp)
+    val input = RoundedCornerShape(24.dp)
     val bottomSheet = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 }
 

@@ -537,29 +537,7 @@ private fun ExpressiveMenuPrimaryActions(actions: List<PlayerMenuAction>) {
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         visibleActions.forEachIndexed { index, action ->
-            val shape =
-                when {
-                    visibleActions.size == 1 -> {
-                        ComponentShapes.MenuGroupShape
-                    }
-
-                    index == 0 -> {
-                        RoundedCornerShape(topStart = 20.dp, bottomStart = 20.dp, topEnd = 5.dp, bottomEnd = 5.dp)
-                    }
-
-                    index == visibleActions.lastIndex -> {
-                        RoundedCornerShape(
-                            topStart = 5.dp,
-                            bottomStart = 5.dp,
-                            topEnd = 20.dp,
-                            bottomEnd = 20.dp,
-                        )
-                    }
-
-                    else -> {
-                        RoundedCornerShape(5.dp)
-                    }
-                }
+            val shape = RoundedCornerShape(28.dp)
             Surface(
                 shape = shape,
                 color = MaterialTheme.colorScheme.secondaryContainer,

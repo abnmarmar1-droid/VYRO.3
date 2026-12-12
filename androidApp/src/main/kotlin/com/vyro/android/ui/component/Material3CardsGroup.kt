@@ -63,7 +63,7 @@ fun Material3CardsGroup(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
                 elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f)),
+                border = BorderStroke(1.dp, com.vyro.shared.ui.components.GlassRimBrush),
             ) {
                 header()
             }
@@ -77,29 +77,7 @@ fun Material3CardsGroup(
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             items.forEachIndexed { index, item ->
-                val shape =
-                    when {
-                        items.size == 1 -> {
-                            VYROShapes.card
-                        }
-
-                        index == 0 -> {
-                            RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp, bottomStart = 8.dp, bottomEnd = 8.dp)
-                        }
-
-                        index == items.size - 1 -> {
-                            RoundedCornerShape(
-                                topStart = 6.dp,
-                                topEnd = 6.dp,
-                                bottomStart = 24.dp,
-                                bottomEnd = 24.dp,
-                            )
-                        }
-
-                        else -> {
-                            RoundedCornerShape(6.dp)
-                        }
-                    }
+                val shape = RoundedCornerShape(28.dp)
 
                 Card(
                     modifier =
@@ -112,7 +90,7 @@ fun Material3CardsGroup(
                             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                         ),
                     elevation = CardDefaults.cardElevation(defaultElevation = 1.dp),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.42f)),
+                    border = BorderStroke(1.dp, com.vyro.shared.ui.components.GlassRimBrush),
                 ) {
                     Material3CardItemRow(item = item)
                 }

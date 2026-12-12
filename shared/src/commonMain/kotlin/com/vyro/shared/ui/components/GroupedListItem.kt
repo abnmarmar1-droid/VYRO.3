@@ -20,8 +20,8 @@ fun GroupedListItem(
     isCurrent: Boolean = false,
     content: @Composable () -> Unit,
 ) {
-    val topRadius = if (index == 0) 16.dp else 4.dp
-    val bottomRadius = if (index == count - 1) 16.dp else 4.dp
+    val topRadius = 28.dp
+    val bottomRadius = 28.dp
 
     val colors =
         animateCurrentSongColors(
@@ -44,6 +44,7 @@ fun GroupedListItem(
                     )
                 },
             color = colors.container,
+            border = playerGlassBorderStroke(),
             content = content,
         )
     }

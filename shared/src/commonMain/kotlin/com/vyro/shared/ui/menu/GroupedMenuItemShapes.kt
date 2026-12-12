@@ -1,6 +1,7 @@
 package com.vyro.shared.ui.menu
 
 import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MenuItemShapes
@@ -17,7 +18,7 @@ fun groupedMenuItemShapes(
 ): MenuItemShapes {
     val shapes = MenuDefaults.itemShape(index, count)
     val group = MenuDefaults.groupShape(groupIndex, groupCount).shape
-    return shapes.copy(shape = matchMenuGroupCorners(shapes.shape, group, index, count))
+    return shapes.copy(shape = RoundedCornerShape(28.dp))
 }
 
 internal fun matchMenuGroupCorners(

@@ -79,29 +79,7 @@ fun HistoryEntryRow(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
 
-    val shape =
-        when (groupPosition) {
-            HistoryEntryGroupPosition.SINGLE -> {
-                ComponentShapes.MenuGroupShape
-            }
-
-            HistoryEntryGroupPosition.FIRST -> {
-                RoundedCornerShape(
-                    topStart = 20.dp,
-                    topEnd = 20.dp,
-                    bottomStart = 5.dp,
-                    bottomEnd = 5.dp,
-                )
-            }
-
-            HistoryEntryGroupPosition.MIDDLE -> {
-                RoundedCornerShape(5.dp)
-            }
-
-            HistoryEntryGroupPosition.LAST -> {
-                RoundedCornerShape(topStart = 5.dp, topEnd = 5.dp, bottomStart = 20.dp, bottomEnd = 20.dp)
-            }
-        }
+    val shape = RoundedCornerShape(28.dp)
 
     Surface(
         border = playerGlassBorderStroke(),

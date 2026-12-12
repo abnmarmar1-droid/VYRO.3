@@ -1158,6 +1158,7 @@ private fun SettingsItemRow(
             modifier = Modifier.fillMaxWidth(),
             shape = connectedShape(first, last, outer = 20.dp, inner = 5.dp),
             color = MaterialTheme.colorScheme.settingsRowContainerColor(),
+            border = playerGlassBorderStroke(),
         ) {
             Box(Modifier.alpha(if (item.enabled) 1f else 0.38f)) {
                 item.customContent?.invoke(onSettingValueChanged)
@@ -1361,6 +1362,7 @@ private fun NavigationPaneItem(
                 .heightIn(min = 64.dp)
                 .clip(connectedShape(first, last, outer = 20.dp, inner = 5.dp))
                 .background(background)
+                .glassRim(connectedShape(first, last, outer = 20.dp, inner = 5.dp))
                 .selectable(selected = selected, role = Role.Tab, onClick = onClick)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1396,9 +1398,4 @@ internal fun connectedShape(
     last: Boolean,
     outer: Dp,
     inner: Dp,
-) = RoundedCornerShape(
-    topStart = if (first) outer else inner,
-    topEnd = if (first) outer else inner,
-    bottomStart = if (last) outer else inner,
-    bottomEnd = if (last) outer else inner,
-)
+) = RoundedCornerShape(28.dp)
