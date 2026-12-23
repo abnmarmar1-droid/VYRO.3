@@ -15,9 +15,11 @@ import androidx.compose.ui.graphics.Color
  */
 fun ColorScheme.glass(): ColorScheme =
     copy(
-        surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.55f),
-        surfaceContainer = surfaceContainer.copy(alpha = 0.60f),
-        surfaceContainerHigh = surfaceContainerHigh.copy(alpha = 0.80f),
+        // Softer fills let the artwork-aware background show through like frosted glass.
+        // Keep the base `surface` opaque so text and full-screen fallbacks stay readable.
+        surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.46f),
+        surfaceContainer = surfaceContainer.copy(alpha = 0.54f),
+        surfaceContainerHigh = surfaceContainerHigh.copy(alpha = 0.64f),
         surfaceContainerHighest = surfaceContainerHighest.copy(alpha = 0.72f),
     )
 

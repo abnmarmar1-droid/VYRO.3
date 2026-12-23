@@ -74,7 +74,7 @@ fun ModalBottomSheet(
     sheetState: ModalSheetState = rememberModalSheetState(),
     sheetMaxWidth: Dp = BottomSheetDefaults.SheetMaxWidth,
     shape: Shape = ComponentShapes.BottomSheetShape,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.88f),
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = 0.78f),
     contentColor: Color = contentColorFor(containerColor),
     tonalElevation: Dp = 0.dp,
     scrimColor: Color = BottomSheetDefaults.ScrimColor,
@@ -221,6 +221,7 @@ fun ModalBottomSheet(
                             color = containerColor,
                             contentColor = contentColor,
                             tonalElevation = tonalElevation,
+                            border = playerGlassBorderStroke(),
                         ) {
                             Column(
                                 Modifier

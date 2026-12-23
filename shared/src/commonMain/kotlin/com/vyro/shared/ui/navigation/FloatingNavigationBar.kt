@@ -41,6 +41,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -50,6 +51,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.vyro.shared.ui.components.focusOutline
+import com.vyro.shared.ui.glass.GlassBackdropState
+import com.vyro.shared.ui.glass.liquidGlassSurface
 
 val LocalFloatingNavBar = compositionLocalOf { false }
 
@@ -65,6 +68,7 @@ internal fun <T> FloatingNavigation(
     navigationVisible: Boolean,
     itemModifier: @Composable (T) -> Modifier,
     onBarHeightChanged: (Dp) -> Unit,
+    glassBackdropState: GlassBackdropState,
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
@@ -87,6 +91,7 @@ internal fun <T> FloatingNavigation(
             selectedKey = selectedKey,
             onSelect = onSelect,
             itemModifier = itemModifier,
+            glassBackdropState = glassBackdropState,
             modifier =
                 Modifier.onSizeChanged { size ->
                     onBarHeightChanged(with(density) { size.height.toDp() })
@@ -101,6 +106,7 @@ private fun <T> FloatingNavigationBar(
     selectedKey: T?,
     onSelect: (T) -> Unit,
     itemModifier: @Composable (T) -> Modifier,
+    glassBackdropState: GlassBackdropState,
     modifier: Modifier = Modifier,
 ) {
     // Keep every destination in one continuous pill so the navigation order is
@@ -115,11 +121,22 @@ private fun <T> FloatingNavigationBar(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
-            modifier = Modifier.wrapContentWidth().height(FloatingBarHeight),
+            modifier =
+                Modifier
+                    .wrapContentWidth()
+                    .height(FloatingBarHeight)
+                    .liquidGlassSurface(
+                        state = glassBackdropState,
+                        shape = RoundedCornerShape(28.dp),
+                        tint = MaterialTheme.colorScheme.surfaceContainer,
+                        blurRadius = 4.dp,
+                        lensHeight = 11.dp,
+                        lensAmount = 17.dp,
+                    ),
             shape = RoundedCornerShape(28.dp),
-            // Translucent material fallback: intentionally lightweight on devices
-            // where a real-time backdrop blur would be expensive.
-            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.58f),
+            // The Android implementation samples the screen behind this pill and applies
+            // blur, saturation, lens refraction and a specular edge; other targets use tint.
+            color = Color.Transparent,
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = FloatingBarShadow,
             border = BorderStroke(1.dp, GlassRimBrush),
