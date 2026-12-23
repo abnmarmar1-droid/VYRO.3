@@ -1,5 +1,14 @@
 package com.vyro.shared.ui.player
 
+import com.vyro.shared.ui.theme.rememberReducedMotion
+import com.vyro.shared.ui.theme.glassBackdrop
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.*
@@ -44,6 +53,39 @@ internal object PlayerLooks {
     fun next() {
         current = PlayerLook.entries[(current.ordinal + 1) % PlayerLook.entries.size]
         Settings.shared.playerLook = current.ordinal
+    }
+}
+
+/** Background chosen for the whole app in Appearance settings. */
+internal object AppLooks {
+    val choices = PlayerLook.entries.filterNot { it.isDisc }
+    var current by mutableStateOf(choices.firstOrNull { it.ordinal == Settings.shared.appLook } ?: PlayerLook.ORIGINAL)
+        private set
+
+    fun select(name: String) {
+        current = PlayerLook.valueOf(name)
+        Settings.shared.appLook = current.ordinal
+    }
+}
+
+/** Drawn once behind the whole app so every translucent surface has something to show through. */
+@Composable
+fun VyroAppBackground() {
+    Box(Modifier.fillMaxSize().glassBackdrop())
+    // The looks are dark, so light theme keeps the soft backdrop to stay readable.
+    val look = AppLooks.current
+    if (look == PlayerLook.ORIGINAL || MaterialTheme.colorScheme.surface.luminance() > 0.5f) return
+    val time = rememberLookClock(!rememberReducedMotion())
+    Canvas(Modifier.fillMaxSize()) { drawLook(look, time.value) }
+}
+
+@Composable
+internal fun AppLookPreview(look: PlayerLook) {
+    val base = Modifier.size(56.dp).clip(RoundedCornerShape(12.dp))
+    if (look == PlayerLook.ORIGINAL) {
+        Box(base.glassBackdrop())
+    } else {
+        Canvas(base) { drawLook(look, 2f) }
     }
 }
 

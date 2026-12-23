@@ -461,7 +461,8 @@ fun VyroApp(
     ) {
         val appBackground = if (pureBlack) Color.Black else MaterialTheme.colorScheme.surface
         val horizontalSystemBars = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
-        val playerBackgroundOpaque = MaterialTheme.colorScheme.surfaceContainer.alpha == 1f
+        // The player sheet itself stays opaque even though cards are translucent.
+        val playerBackgroundOpaque = true
         val deviceConnectState by AndroidDeviceConnect.manager.state.collectAsState()
         DeviceConnectPairingHost(
             state = deviceConnectState,
@@ -1282,7 +1283,7 @@ fun VyroApp(
                                 adaptiveLayout = adaptiveLayout,
                                 navigationSuiteType = navigationSuiteType,
                                 navigationVisible = shouldShowNavigationBar,
-                                containerColor = if (pureBlack) Color.Black else MaterialTheme.colorScheme.background,
+                                containerColor = if (pureBlack) Color.Black else Color.Transparent,
                                 onSearchLongClick = { navigator.navigate(Screen.Recognition) },
                                 floatingNavigation = useFloatingNavBar,
                                 onFloatingNavigationOccupiedHeightChanged = {
@@ -1492,13 +1493,13 @@ fun VyroApp(
                                                                     if (pureBlack) {
                                                                         Color.Black
                                                                     } else {
-                                                                        MaterialTheme.colorScheme.surfaceContainer
+                                                                        Color.Transparent
                                                                     },
                                                                 scrolledContainerColor =
                                                                     if (pureBlack) {
                                                                         Color.Black
                                                                     } else {
-                                                                        MaterialTheme.colorScheme.surfaceContainer
+                                                                        MaterialTheme.colorScheme.surface.copy(alpha = 0.88f)
                                                                     },
                                                                 titleContentColor = MaterialTheme.colorScheme.onSurface,
                                                                 actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,

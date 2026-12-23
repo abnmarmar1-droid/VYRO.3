@@ -5,6 +5,13 @@
 
 package com.vyro.android.ui.theme
 
+import com.vyro.shared.ui.theme.glass
+import com.vyro.shared.ui.player.VyroAppBackground
+import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Box
 import android.app.UiModeManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -153,7 +160,7 @@ fun VyroTheme(
             if (darkTheme && pureBlack) {
                 vyroSurfaceScheme.pureBlack()
             } else {
-                vyroSurfaceScheme
+                vyroSurfaceScheme.glass()
             }
         }
 
@@ -173,7 +180,12 @@ fun VyroTheme(
     ) {
         CompositionLocalProvider(LocalIsTv provides isTv) {
             VyroHapticsProvider {
-                FocusOutlineProvider(enabled = isTv, content = content)
+                FocusOutlineProvider(enabled = isTv) {
+                    Box(Modifier.fillMaxSize(), propagateMinConstraints = true) {
+                        if (!pureBlack || !darkTheme) VyroAppBackground()
+                        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, content = content)
+                    }
+                }
             }
         }
     }

@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.Color
  * App-wide "glass" look: cards, rows, chips and sheets get a translucent (frosted) fill instead of a flat opaque one.
  * Used together with a soft coloured backdrop ([glassBackdrop]) so the translucency has something to show.
  */
-internal fun ColorScheme.glass(): ColorScheme =
+fun ColorScheme.glass(): ColorScheme =
     copy(
         surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.55f),
         surfaceContainer = surfaceContainer.copy(alpha = 0.60f),
@@ -26,7 +26,7 @@ internal fun ColorScheme.glass(): ColorScheme =
  * Draws behind the content, so it is exactly as opaque as the flat surface it replaces.
  */
 @Composable
-internal fun Modifier.glassBackdrop(): Modifier {
+fun Modifier.glassBackdrop(): Modifier {
     val scheme = MaterialTheme.colorScheme
     val base = scheme.surface
     val a = scheme.primary

@@ -108,7 +108,7 @@ fun SettingsSubScreen(
                     actions = actions,
                     colors =
                         TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
+                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
                         ),
                 )
             } else {
@@ -122,7 +122,7 @@ fun SettingsSubScreen(
                     actions = actions,
                     colors =
                         TopAppBarDefaults.topAppBarColors(
-                            containerColor = MaterialTheme.colorScheme.surface,
+                            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0f),
                             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         ),
                     scrollBehavior = scrollBehavior,
