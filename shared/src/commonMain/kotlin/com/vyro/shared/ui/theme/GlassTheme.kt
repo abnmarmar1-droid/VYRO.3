@@ -15,10 +15,10 @@ import androidx.compose.ui.graphics.Color
  */
 internal fun ColorScheme.glass(): ColorScheme =
     copy(
-        surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.70f),
-        surfaceContainer = surfaceContainer.copy(alpha = 0.72f),
+        surfaceContainerLow = surfaceContainerLow.copy(alpha = 0.55f),
+        surfaceContainer = surfaceContainer.copy(alpha = 0.60f),
         surfaceContainerHigh = surfaceContainerHigh.copy(alpha = 0.80f),
-        surfaceContainerHighest = surfaceContainerHighest.copy(alpha = 0.84f),
+        surfaceContainerHighest = surfaceContainerHighest.copy(alpha = 0.72f),
     )
 
 /**
@@ -39,21 +39,21 @@ internal fun Modifier.glassBackdrop(): Modifier {
         val r = maxOf(w, h)
         drawRect(
             Brush.radialGradient(
-                listOf(a.copy(alpha = 0.30f), Color.Transparent),
+                listOf(a.copy(alpha = 0.45f), Color.Transparent),
                 center = Offset(w * 0.1f, h * 0.12f),
                 radius = r * 0.75f,
             ),
         )
         drawRect(
             Brush.radialGradient(
-                listOf(b.copy(alpha = 0.24f), Color.Transparent),
+                listOf(b.copy(alpha = 0.36f), Color.Transparent),
                 center = Offset(w * 0.95f, h * 0.85f),
                 radius = r * 0.80f,
             ),
         )
         drawRect(
             Brush.radialGradient(
-                listOf(c.copy(alpha = 0.14f), Color.Transparent),
+                listOf(c.copy(alpha = 0.24f), Color.Transparent),
                 center = Offset(w * 0.9f, h * 0.30f),
                 radius = r * 0.55f,
             ),

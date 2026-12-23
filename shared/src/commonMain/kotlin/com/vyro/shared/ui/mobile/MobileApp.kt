@@ -1907,7 +1907,7 @@ fun MobileApp(
                     SwipeBackLayout(
                         enabled = routeStack.isNotEmpty(),
                         onBack = ::back,
-                        previousContent = { Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) },
+                        previousContent = { Box(Modifier.fillMaxSize().glassBackdrop()) },
                     ) {
                         val navigationMotion = rememberNavigationMotion()
                         NavSharedTransitionLayout {

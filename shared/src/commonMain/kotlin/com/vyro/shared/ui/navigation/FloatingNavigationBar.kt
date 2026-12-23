@@ -2,6 +2,7 @@
 
 package com.vyro.shared.ui.navigation
 
+import com.vyro.shared.ui.components.GlassRimBrush
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.animateColorAsState
@@ -118,10 +119,10 @@ private fun <T> FloatingNavigationBar(
             shape = RoundedCornerShape(28.dp),
             // Translucent material fallback: intentionally lightweight on devices
             // where a real-time backdrop blur would be expensive.
-            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.78f),
+            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.58f),
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = FloatingBarShadow,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.22f)),
+            border = BorderStroke(1.dp, GlassRimBrush),
         ) {
             Row(
                 modifier = Modifier.wrapContentWidth().padding(horizontal = 6.dp),

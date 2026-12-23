@@ -1,5 +1,6 @@
 package com.vyro.shared.ui.components
 
+import com.vyro.shared.ui.theme.glassBackdrop
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -252,7 +253,7 @@ fun SwipeBackLayout(
                     .fillMaxSize()
                     .blockInput(animatable.isRunning)
                     .offset { IntOffset(dragOffset.roundToInt(), 0) }
-                    .background(MaterialTheme.colorScheme.surface),
+                    .glassBackdrop(),
         ) {
             content()
         }

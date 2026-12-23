@@ -1623,6 +1623,9 @@ fun PlayerScreen(
                                     }
                                 }
                             }
+                            if (!showVideoSurface) {
+                                PlayerLookBackground(LocalPlayerBackgroundAnimating.current, Modifier.fillMaxSize())
+                            }
                         }
                     }
 
@@ -2361,7 +2364,7 @@ fun PlayerScreen(
                                                                         .aspectRatio(1f)
                                                                         .playingGlowRing(
                                                                             playing = isPlaying && LocalPlayerContentActive.current,
-                                                                            color = MaterialTheme.colorScheme.primary,
+                                                                            color = if (PlayerLooks.current.isDisc) Color.Transparent else MaterialTheme.colorScheme.primary,
                                                                         ).clip(albumArtShape),
                                                             ) {
                                                                 CrossfadeArtwork(
@@ -2370,7 +2373,7 @@ fun PlayerScreen(
                                                                     nextUrl = crossfadeNextArtworkUrl,
                                                                     progress = artworkCrossfadeProgress,
                                                                     contentDescription = stringResource(Res.string.album_art),
-                                                                    modifier = Modifier.fillMaxSize(),
+                                                                    modifier = Modifier.fillMaxSize().playerLookArtwork(isPlaying && LocalPlayerContentActive.current),
                                                                     contentScale = ContentScale.Crop,
                                                                 )
                                                                 if (!uiState.isLyricsVisible) artworkOverlay(Modifier.fillMaxSize())
