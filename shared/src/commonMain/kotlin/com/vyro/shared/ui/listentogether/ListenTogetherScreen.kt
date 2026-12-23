@@ -1862,7 +1862,7 @@ private fun ListenTogetherScaffold(
     }
     val colors =
         TopAppBarDefaults.topAppBarColors(
-            containerColor = Color.Transparent,
+            containerColor = MaterialTheme.colorScheme.surface,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         )
     Scaffold(

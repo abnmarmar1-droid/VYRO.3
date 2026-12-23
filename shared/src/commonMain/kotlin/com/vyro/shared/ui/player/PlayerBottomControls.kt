@@ -294,22 +294,6 @@ internal fun PlayerBottomControls(
                 FilledTonalIconButton(
                     onClick = {
                         hapticManager.perform(HapticEvent.PRESS)
-                        PlayerLooks.next()
-                    },
-                    shapes = IconButtonDefaults.shapes(shape = CircleShape),
-                    modifier = Modifier.size(touchTarget).focusedPlayerBorder(CircleShape).playerControlBlend(),
-                    colors =
-                        IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = playerInactiveControlContainerColor(),
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        ),
-                ) {
-                    PlayerLookIcon(MaterialTheme.colorScheme.onSecondaryContainer, Modifier.size(22.dp))
-                }
-
-                FilledTonalIconButton(
-                    onClick = {
-                        hapticManager.perform(HapticEvent.PRESS)
                         onShowPlayerMenu()
                     },
                     shapes = IconButtonDefaults.shapes(shape = CircleShape),

@@ -2,8 +2,6 @@
 
 package com.vyro.shared.ui.screens
 
-import androidx.compose.ui.graphics.Color
-import com.vyro.shared.ui.theme.glassBackdrop
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -215,8 +213,8 @@ fun PodcastContent(
     val contentFocusRequester = remember { FocusRequester() }
     val contentFocus = if (isTv) Modifier.focusRequester(contentFocusRequester).focusGroup() else Modifier
     Scaffold(
-        modifier = modifier.glassBackdrop(),
-        containerColor = Color.Transparent,
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBar(
                 title = {
@@ -241,7 +239,7 @@ fun PodcastContent(
                 },
                 colors =
                     TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color.Transparent,
+                        containerColor = MaterialTheme.colorScheme.surface,
                         scrolledContainerColor = MaterialTheme.colorScheme.surface,
                     ),
             )

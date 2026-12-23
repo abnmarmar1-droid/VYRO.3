@@ -98,9 +98,6 @@ import com.vyro.shared.generated.resources.Res
 import com.vyro.shared.generated.resources.drag_to_reorder_x
 import com.vyro.shared.generated.resources.expand_sidebar
 import com.vyro.shared.ui.components.playerGlassBorderStroke
-import com.vyro.shared.ui.glass.GlassBackdropState
-import com.vyro.shared.ui.glass.glassBackdropSource
-import com.vyro.shared.ui.glass.rememberGlassBackdropState
 import com.vyro.shared.ui.haptics.HapticEvent
 import com.vyro.shared.ui.haptics.rememberVyroHaptics
 import com.vyro.shared.ui.icons.VyroIcons
@@ -374,8 +371,6 @@ fun <T> AdaptiveNavigationScaffold(
     val slimBar = !floatingBar && navigationSuiteType.isShortNavigationBar
     val customNavigation = desktopRail || floatingBar || slimBar
     val density = LocalDensity.current
-    // Capture only the screen content; the floating glass bar is a sibling and never samples itself.
-    val glassBackdropState = rememberGlassBackdropState()
 
     // Keep the screen under one lookahead parent when navigation preferences or window size change.
     NavigationSuiteScaffold(
@@ -412,12 +407,7 @@ fun <T> AdaptiveNavigationScaffold(
                         .fillMaxWidth()
                         .then(if (desktopRail) Modifier.background(MaterialTheme.colorScheme.surfaceContainer) else Modifier),
                 ) {
-                    Box(
-                        Modifier
-                            .fillMaxSize()
-                            .then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)
-                            .then(if (floatingBar) Modifier.glassBackdropSource(glassBackdropState) else Modifier),
-                    ) {
+                    Box(Modifier.fillMaxSize().then(if (floatingBar || slimBar) Modifier.clipToBounds() else Modifier)) {
                         // Custom navigation layouts use the same content color as a Material surface.
                         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, content = content)
                     }
@@ -435,7 +425,6 @@ fun <T> AdaptiveNavigationScaffold(
                                 onSelect = onSelect,
                                 navigationVisible = navigationVisible,
                                 itemModifier = itemModifier,
-                                glassBackdropState = glassBackdropState,
                                 onBarHeightChanged = onFloatingNavigationHeightChanged,
                             )
                         }

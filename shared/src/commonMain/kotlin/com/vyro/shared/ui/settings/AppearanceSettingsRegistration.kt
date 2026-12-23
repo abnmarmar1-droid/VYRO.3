@@ -11,8 +11,6 @@
 
 package com.vyro.shared.ui.settings
 
-import com.vyro.shared.ui.player.AppLookPreview
-import com.vyro.shared.ui.player.AppLooks
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -170,14 +168,6 @@ internal fun SettingsUiRegistryBuilder.registerAppearanceSettings(host: SharedSe
                 checked = settings.dynamicTheme,
                 enabled = settings.materialYouEnabled && !matugenActive,
             ) { settings.dynamicTheme = it }
-            choice(
-                id = "appBackground",
-                title = "خلفية التطبيق",
-                description = "تظهر وراء البطاقات الزجاجية في الوضع الداكن",
-                valueLabel = AppLooks.current.title,
-                choices = AppLooks.choices.map { look -> SettingsChoice(look.name, look.title, preview = { AppLookPreview(look) }) },
-                selectedChoiceId = AppLooks.current.name,
-            ) { AppLooks.select(it) }
             choice(
                 id = "paletteStyle",
                 title = stringResource(Res.string.theme_palette_style),

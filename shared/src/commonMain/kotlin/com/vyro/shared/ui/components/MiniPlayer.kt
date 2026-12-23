@@ -249,7 +249,10 @@ fun MiniPlayer(
         elevation = 8.dp,
         color = backgroundColor,
         border =
-            BorderStroke(1.dp, GlassRimBrush),
+            BorderStroke(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.outline.copy(alpha = 0.25f),
+            ),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             if (useBlur) {
